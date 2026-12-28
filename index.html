@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estación Creativa | FYVESTAMPERIA, Rengo</title>
-  <meta name="description" content="Stickers, chapitas, llaveros y estampados al momento en poleras, tote bags y tazas. Pasaje Marta Saavedra 272, Rengo.">
+  <meta name="description" content="Stickers, chapitas, llaveros y estampados al momento en poleras, tote bags y tazas. Calle Marta Saavedra 272, Rengo.">
   <meta name="theme-color" content="#CFB3FF">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 30 160 170'%3E%3Cpath d='M66 92C64 38 154 38 152 92' fill='none' stroke='%235A2E91' stroke-width='13'/%3E%3Cpath d='M44 92C44 87 50 86 56 87C92 91 128 91 164 87C170 86 176 87 176 92L173 166C172 182 152 190 110 190C68 190 48 182 47 166Z' fill='%235A2E91'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,20 +132,21 @@
     .contenido-caja svg:last-child { transform: rotate(9deg); }
 
     .promos { background: var(--coral); }
-    .promos .grande { font-size: clamp(3rem, 10.4vw, 12.5rem); line-height: .92; }
     .promos > p { margin-top: 1.4rem; font-size: 1.3rem; font-weight: 600; }
-    .otras { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin-top: 3.5rem; }
-    .otras h3 { font-size: 1.6rem; }
+    .ofertas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2.5rem; }
+    .ofertas h3 { margin-bottom: .4rem; font-size: 1.6rem; }
 
     .visita { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem 6rem; background: #fff; }
-    .visita h2 { font-size: clamp(2.8rem, 6.6vw, 7.4rem); }
     .visita h2 + p { margin: 1.4rem 0 2rem; font-size: 1.3rem; }
     .visita dt { font-weight: 700; }
     .visita dd { margin-bottom: 1.6rem; }
 
     .preguntas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem 6rem; background: var(--lila-claro); }
     details { border-bottom: 1.5px solid #CDB8EE; }
-    summary { padding: 1.2rem 0; font-size: 1.3rem; font-weight: 600; cursor: pointer; }
+    summary { display: flex; align-items: baseline; gap: .7rem; padding: 1.2rem 0; font-size: 1.3rem; font-weight: 600; list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: ''; flex: none; width: .7rem; height: .8rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transition: rotate .28s var(--salida); }
+    details[open]:not(.cerrando) summary::before { rotate: 90deg; }
     details p { max-width: 42rem; padding-bottom: 1.5rem; }
 
     footer { background: var(--morado); color: #fff; }
@@ -156,6 +157,7 @@
     @media (max-width: 60rem) {
       .pedido, .probador, .misterio, .cajas, .visita, .preguntas { grid-template-columns: minmax(0, 1fr); }
       .portada { min-height: 0; }
+      .ofertas { grid-template-columns: minmax(0, 1fr); }
       .linea { grid-template-columns: 1fr; margin-top: 2.5rem; }
       .linea li { padding: 0 0 2.4rem 3.6rem; }
       .linea li::before { top: 0; bottom: 0; left: .75rem; right: auto; width: .75rem; height: auto; }
@@ -172,11 +174,10 @@
       .portada .texto { padding-block: 1rem 0; }
       .bolsa-portada { width: 108%; margin: 1rem 0 -14% -4%; }
       .producto [data-agregar] { padding-top: 2.4rem; font-size: .95rem; }
-      .otras { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      * { transition: none !important; }
+      *, *::before { transition: none !important; }
     }
   </style>
 </head>
@@ -408,18 +409,18 @@
   </section>
 
   <section class="promos">
-    <h2 class="grande">Lleva 5 stickers, paga 4</h2>
-    <p>Combina los diseños como quieras.</p>
-    <div class="otras">
+    <h2>Ofertas navideñas</h2>
+    <div class="ofertas">
+      <div><h3>Lleva 5 stickers, paga 4</h3><p>Combina los diseños como quieras.</p></div>
       <div><h3>Taza o tote bag + 2 stickers + caja</h3><p>Precio especial por el regalo completo.</p></div>
       <div><h3>Un sticker gratis por seguirnos</h3><p>Muestra en el local que sigues a @fyvestamperia y elige uno.</p></div>
     </div>
-    <p class="nota" style="font-weight:400;font-size:1rem">Promociones de la edición del 19 al 24 de diciembre. Consulta por WhatsApp o Instagram si siguen vigentes.</p>
+    <p class="nota" style="font-weight:400;font-size:1rem">Promociones navideñas, válidas del 19 al 24 de diciembre. Consulta por WhatsApp o Instagram si siguen vigentes.</p>
   </section>
 
   <section class="visita" id="visita">
     <div>
-      <h2>Pasaje Marta Saavedra 272</h2>
+      <h2>Calle Marta Saavedra 272</h2>
       <p>Villa Parque San Martín, Rengo</p>
       <a class="boton" href="https://www.google.com/maps/search/?api=1&query=-34.390131%2C-70.850888" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
     </div>
@@ -443,7 +444,7 @@
 <footer>
   <p>Síguenos para ver reposiciones y novedades</p>
   <a class="grande" href="https://www.instagram.com/fyvestamperia/" target="_blank" rel="noopener noreferrer">@fyvestamperia</a>
-  <p>Estación creativa de FYVESTAMPERIA. Pasaje Marta Saavedra 272, Rengo.</p>
+  <p>Estación creativa de FYVESTAMPERIA. Calle Marta Saavedra 272, Rengo.</p>
 </footer>
 
 <a class="boton barra" id="barra" href="#bolsa" hidden></a>
@@ -451,7 +452,7 @@
 <script>
   const INSTAGRAM = 'fyvestamperia';
   const WHATSAPP = '56962992849';
-  const DIRECCION = 'Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo';
+  const DIRECCION = 'Calle Marta Saavedra 272, Villa Parque San Martín, Rengo';
 
   // Próxima edición: cambia estas fechas (hora de Chile) y los textos de horario del HTML.
   const EDICION = [
@@ -609,6 +610,24 @@
   $('enviar').onclick = async () => {
     if (await copiar()) window.open(`https://www.instagram.com/${INSTAGRAM}/`, '_blank', 'noopener,noreferrer');
   };
+
+  /* Preguntas: anima el alto; si se toca a mitad de camino, sigue desde donde va */
+  document.querySelectorAll('details').forEach(d => {
+    const alto = () => d.getBoundingClientRect().height;
+    let animacion;
+    d.querySelector('summary').addEventListener('click', e => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      const abrir = !d.open || d.classList.contains('cerrando');
+      const desde = alto();
+      animacion?.cancel();
+      d.classList.toggle('cerrando', !abrir);
+      d.open = true;
+      const hasta = abrir ? alto() : alto() - d.querySelector('p').getBoundingClientRect().height;
+      animacion = d.animate({ height: [`${desde}px`, `${hasta}px`], overflow: ['hidden', 'hidden'] }, { duration: 280, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+      animacion.onfinish = () => { d.open = abrir; d.classList.remove('cerrando'); };
+    });
+  });
 
   /* Probador */
   $('disenos').innerHTML = DISENOS.map(([id, nombre], i) => `
