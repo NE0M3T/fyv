@@ -77,7 +77,7 @@
     .producto [data-quitar] { position: absolute; top: .225rem; left: .225rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; }
     .producto [data-quitar] span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 1rem; background: var(--lila); font-weight: 700; line-height: 1; }
     @media (hover: hover) { .producto:hover .sticker { transform: rotate(-5deg) scale(1.04); } .boton:hover { background: var(--morado); } .boton.claro:hover { background: var(--lila-claro); } }
-    .lienzo { position: relative; max-width: min(25rem, 38svh); margin-inline: auto; }
+    .lienzo { position: relative; max-width: min(25rem, 31svh); margin-inline: auto; }
     .lienzo > svg { width: 100%; }
     #pegados svg { position: absolute; width: 23%; }
     .bolsa h3 { margin: 1rem 0 .4rem; }
@@ -85,6 +85,7 @@
     .bolsa label { display: block; margin-top: .8rem; font-weight: 600; font-size: 1rem; }
     .bolsa input, .bolsa textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem .9rem; border: 1.5px solid #7C68A0; border-radius: .8rem; background: #fff; }
     .bolsa .boton { width: 100%; margin-top: 1rem; }
+    .bolsa .boton + .boton { margin-top: .6rem; }
     .enlace { min-height: 2.75rem; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
     .pie-bolsa { display: flex; justify-content: space-between; gap: 1rem; margin-top: .4rem; }
     #aviso { min-height: 1.5em; margin-top: .5rem; font-size: 1rem; }
@@ -301,7 +302,7 @@
         <a class="boton" href="#pedido">Arma tu pedido</a>
         <a class="boton claro" href="#visita">Cómo llegar</a>
       </div>
-      <p class="estado" data-estado>La edición del 19 al 24 de diciembre ya terminó. Escríbenos por Instagram para coordinar tu pedido.</p>
+      <p class="estado" data-estado>La edición del 19 al 24 de diciembre ya terminó. Escríbenos por WhatsApp o Instagram para coordinar tu pedido.</p>
     </div>
     <svg class="bolsa-portada" viewBox="30 38 160 156" role="img" aria-label="Bolsa morada de Estación creativa cubierta de stickers">
       <use href="#logo" x="38" y="40" width="144" height="154"/>
@@ -321,7 +322,7 @@
   <section class="pedido" id="pedido">
     <div>
       <h2>Arma tu pedido</h2>
-      <p>Toca un producto para agregarlo. Diseño, precio y retiro se coordinan por Instagram.</p>
+      <p>Toca un producto para agregarlo. Diseño, precio y retiro se coordinan por WhatsApp o Instagram.</p>
       <ul class="plancha" id="productos"></ul>
       <noscript><p>Para hacer un pedido, escríbenos a <a href="https://www.instagram.com/fyvestamperia/">@fyvestamperia</a>.</p></noscript>
     </div>
@@ -336,7 +337,8 @@
         <label>Nombre (opcional)<input id="nombre" autocomplete="given-name" maxlength="60"></label>
         <label>Nota (opcional)<input id="nota" maxlength="200"></label>
       </div>
-      <button class="boton" id="enviar" type="button">Copiar y abrir Instagram</button>
+      <button class="boton" id="whatsapp" type="button">Enviar por WhatsApp</button>
+      <button class="boton claro" id="enviar" type="button">Copiar y abrir Instagram</button>
       <div class="pie-bolsa">
         <button class="enlace" id="copiar" type="button">Solo copiar</button>
         <button class="enlace" id="vaciar" type="button" hidden>Vaciar bolsa</button>
@@ -405,7 +407,7 @@
       <div><h3>Taza o tote bag + 2 stickers + caja</h3><p>Precio especial por el regalo completo.</p></div>
       <div><h3>Un sticker gratis por seguirnos</h3><p>Muestra en el local que sigues a @fyvestamperia y elige uno.</p></div>
     </div>
-    <p class="nota" style="font-weight:400;font-size:1rem">Promociones de la edición del 19 al 24 de diciembre. Consulta por Instagram si siguen vigentes.</p>
+    <p class="nota" style="font-weight:400;font-size:1rem">Promociones de la edición del 19 al 24 de diciembre. Consulta por WhatsApp o Instagram si siguen vigentes.</p>
   </section>
 
   <section class="visita" id="visita">
@@ -415,7 +417,7 @@
       <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Marta+Saavedra+272+Villa+Parque+San+Martin+Rengo" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
     </div>
     <dl>
-      <dt>Estado</dt><dd data-estado>La edición del 19 al 24 de diciembre ya terminó. Escríbenos por Instagram para coordinar tu pedido.</dd>
+      <dt>Estado</dt><dd data-estado>La edición del 19 al 24 de diciembre ya terminó. Escríbenos por WhatsApp o Instagram para coordinar tu pedido.</dd>
       <dt>Horario de la edición 2026</dt><dd>Sábado 19 al miércoles 23 de diciembre, 10:00 a 21:00<br>Jueves 24 de diciembre, 10:00 a 14:00</dd>
       <dt>Medios de pago</dt><dd>Efectivo, transferencia, débito y crédito</dd>
     </dl>
@@ -426,7 +428,7 @@
     <div>
       <details open><summary>¿Cómo funcionan los estampados?</summary><p>Eliges entre todos los diseños disponibles en el local y lo estampamos en tu polera, tote bag o taza.</p></details>
       <details><summary>¿Qué traen las bolsas misteriosas?</summary><p>Una selección secreta de stickers, chapitas, llaveros o accesorios de nuestra colección, con un valor superior al precio de la bolsa.</p></details>
-      <details><summary>¿Cómo envío mi pedido?</summary><p>Arma tu bolsa en esta página y toca «Copiar y abrir Instagram». Luego pega el texto en un mensaje a @fyvestamperia para coordinar el encargo o retiro.</p></details>
+      <details><summary>¿Cómo envío mi pedido?</summary><p>Arma tu bolsa en esta página y toca «Enviar por WhatsApp»: se abre el chat con tu pedido escrito. Si prefieres Instagram, copia el pedido y pégalo en un mensaje a @fyvestamperia.</p></details>
     </div>
   </section>
 </main>
@@ -441,6 +443,8 @@
 
 <script>
   const INSTAGRAM = 'fyvestamperia';
+  const WHATSAPP = '56962992849';
+  const DIRECCION = 'Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo';
 
   // Próxima edición: cambia estas fechas (hora de Chile) y los textos de horario del HTML.
   const EDICION = [
@@ -448,10 +452,17 @@
     ['2026-12-22', '10:00', '21:00'], ['2026-12-23', '10:00', '21:00'], ['2026-12-24', '10:00', '14:00']
   ];
 
+  // id, nombre en la tarjeta, emoji (según el dibujo del sticker) y nombre en el mensaje
   const PRODUCTOS = [
-    ['stickers', 'Pack de stickers'], ['taza', 'Taza estampada'], ['tote', 'Tote bag'],
-    ['polera', 'Polera'], ['chapita', 'Chapita'], ['llavero', 'Llavero'],
-    ['estampado', 'Estampado'], ['misterio', 'Bolsa misteriosa'], ['caja', 'Caja de regalo']
+    ['stickers', 'Pack de stickers', '🍅', 'Pack de Stickers'],
+    ['taza', 'Taza estampada', '☕', 'Taza Estampada'],
+    ['tote', 'Tote bag', '👜', 'Icónica Tote Bag'],
+    ['polera', 'Polera', '🍄', 'Polera Diseño Original'],
+    ['chapita', 'Chapita', '🐱', 'Chapitas'],
+    ['llavero', 'Llavero', '🌷', 'Llavero Personalizado / Diseño'],
+    ['estampado', 'Estampado', '☁️', 'Estampado con Diseño del Local'],
+    ['misterio', 'Bolsa misteriosa', '❓', 'Bolsa Misteriosa'],
+    ['caja', 'Caja de regalo', '🎁', 'Box / Caja de Regalo']
   ];
   const DISENOS = [['gato', 'Gato'], ['tomate', 'Tomate'], ['nube', 'Nube'], ['hongo', 'Hongo'], ['tulipan', 'Tulipán']];
   // Dónde cae cada sticker sobre la bolsa: izquierda %, arriba %, giro
@@ -466,7 +477,7 @@
   function estado(ahora) {
     const hora = (dia, h) => new Date(`${dia}T${h}:00-03:00`);
     const proximo = EDICION.find(([dia, , cierra]) => ahora < hora(dia, cierra));
-    if (!proximo) return 'La edición del 19 al 24 de diciembre ya terminó. Escríbenos por Instagram para coordinar tu pedido.';
+    if (!proximo) return 'La edición del 19 al 24 de diciembre ya terminó. Escríbenos por WhatsApp o Instagram para coordinar tu pedido.';
     const [dia, abre, cierra] = proximo;
     if (ahora >= hora(dia, abre)) return `Abierto hoy hasta las ${cierra}.`;
     const fecha = hora(dia, abre).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Santiago' }).replace(',', '');
@@ -487,7 +498,7 @@
       <button type="button" data-quitar="${id}" aria-label="Quitar ${nombre}" hidden><span>−</span></button></li>`).join('');
 
   const cuantos = id => bolsa.filter(x => x === id).length;
-  const lineas = () => PRODUCTOS.filter(([id]) => cuantos(id)).map(([id, nombre]) => `${cuantos(id)} x ${nombre}`);
+  const elegidos = () => PRODUCTOS.filter(([id]) => cuantos(id));
 
   // En el teléfono, el acceso a la bolsa se oculta cuando la bolsa ya está a la vista
   let bolsaVisible = false;
@@ -507,7 +518,7 @@
       li.querySelector('[data-quitar]').hidden = !c;
     });
     $('total').textContent = n ? `(${n})` : '';
-    $('resumen').textContent = n ? lineas().join(', ') : 'Todavía está vacía.';
+    $('resumen').textContent = n ? elegidos().map(([id, nombre]) => `${cuantos(id)} x ${nombre}`).join(', ') : 'Todavía está vacía.';
     $('vaciar').hidden = !n;
     mostrarBarra();
     $('barra').textContent = `Ver tu bolsa (${n})`;
@@ -543,13 +554,19 @@
 
   function mensaje() {
     const nombre = $('nombre').value.trim(), nota = $('nota').value.trim();
-    return `Hola @${INSTAGRAM}, quiero hacer este pedido de Estación creativa:\n\n${lineas().join('\n')}`
-      + (nombre || nota ? '\n' : '') + (nombre ? `\nNombre: ${nombre}` : '') + (nota ? `\nNota: ${nota}` : '');
+    return `Hola @${INSTAGRAM}! Quiero hacer este pedido de Estación Creativa:\n\n`
+      + elegidos().map(([id, , emoji, largo]) => `${emoji} ${cuantos(id)}x ${largo}`).join('\n')
+      + (nombre || nota ? '\n' : '') + (nombre ? `\n👤 Nombre: ${nombre}` : '') + (nota ? `\n📝 Nota: ${nota}` : '')
+      + `\n📍 Nuevo Local: ${DIRECCION}`;
   }
 
   const ENLACE = `<a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener noreferrer">@${INSTAGRAM}</a>`;
+  function hayPedido() {
+    if (!bolsa.length) $('aviso').textContent = 'Agrega al menos un producto a tu bolsa.';
+    return bolsa.length > 0;
+  }
   async function copiar() {
-    if (!bolsa.length) { $('aviso').textContent = 'Agrega al menos un producto a tu bolsa.'; return false; }
+    if (!hayPedido()) return false;
     try {
       await navigator.clipboard.writeText(mensaje());
       $('aviso').innerHTML = `Pedido copiado. Pégalo en un mensaje a ${ENLACE}.`;
@@ -562,6 +579,9 @@
       return false;
     }
   }
+  $('whatsapp').onclick = () => {
+    if (hayPedido()) window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(mensaje())}`, '_blank', 'noopener,noreferrer');
+  };
   $('copiar').onclick = copiar;
   $('enviar').onclick = async () => {
     if (await copiar()) window.open(`https://www.instagram.com/${INSTAGRAM}/`, '_blank', 'noopener,noreferrer');
