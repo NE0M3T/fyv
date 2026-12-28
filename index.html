@@ -20,10 +20,11 @@
       --aqua: #7ACDDF;
       --titulo: 'MuseoModerno', 'Arial Rounded MT Bold', sans-serif;
       --margen: clamp(1.25rem, 5vw, 6rem);
+      --barra: 3.6rem;
       --salida: cubic-bezier(.23, 1, .32, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) - 2px); }
     body { margin: 0; background: var(--lila) linear-gradient(115deg, #CFB3FF, #C0A0FE 48%, #DBC8FF) 0 0 / 100% 70rem no-repeat; color: var(--tinta); font: 400 clamp(1.125rem, .7rem + .55vw, 1.3rem)/1.5 'Familjen Grotesk', system-ui, sans-serif; }
     h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
     ul, ol { list-style: none; }
@@ -48,14 +49,15 @@
     .boton:active { transform: scale(.97); }
     .boton.claro { background: #fff; color: var(--tinta); }
 
-    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--margen); }
+    header { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--barra); padding: 0 var(--margen); transition: background-color .25s, color .25s; }
+    header :focus-visible { outline-color: currentColor; }
     .marca { display: flex; align-items: center; gap: .6rem; font-family: var(--titulo); font-weight: 800; font-size: 1.35rem; line-height: 1; text-decoration: none; }
     .marca svg { width: 2.75rem; }
     nav { display: flex; gap: clamp(.9rem, 2.4vw, 2.4rem); }
     nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
 
     /* Portada */
-    .portada { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2vw; padding-block: 0; min-height: min(calc(100svh - 5rem), 62rem); overflow: hidden; }
+    .portada { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2vw; padding-block: 0; min-height: min(calc(100svh - var(--barra)), 62rem); overflow: hidden; }
     .portada h1 { font-size: clamp(2.9rem, 6.3vw, 7.6rem); }
     .portada .texto { padding-block: 2rem 4rem; }
     .portada .texto > p { max-width: 32rem; margin-top: 1.6rem; font-size: clamp(1.15rem, 1.4vw, 1.5rem); line-height: 1.4; }
@@ -64,7 +66,7 @@
     .bolsa-portada { align-self: end; width: 118%; margin: 0 0 -9% -5%; overflow: visible; }
 
     /* Pedido */
-    .pedido { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr); gap: clamp(2rem, 4vw, 5rem); padding-block: clamp(2.5rem, 5svh, 4rem); background: var(--lila-claro); }
+    .pedido { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr); gap: clamp(2rem, 4vw, 5rem); padding-block: clamp(2rem, 4svh, 4rem); background: var(--lila-claro); }
     .pedido h2 { font-size: clamp(2.2rem, 3.4vw, 3.8rem); }
     .pedido h2 + p { margin-top: .5rem; }
     .plancha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1vw, 1rem); margin-top: 1.5rem; }
@@ -494,6 +496,22 @@
   }
   mostrarEstado();
   setInterval(mostrarEstado, 60000);
+
+  /* Barra superior: toma el fondo y el color de texto de la sección que tiene debajo */
+  const barraSuperior = document.querySelector('header');
+  const secciones = [...document.querySelectorAll('main > section, footer')];
+  function pintarBarra() {
+    const linea = barraSuperior.offsetHeight + 1;
+    const actual = secciones.findLast(e => e.getBoundingClientRect().top <= linea) || secciones[0];
+    const { backgroundColor, color } = getComputedStyle(actual);
+    const enPortada = actual === secciones[0];
+    // La portada usa el degradado del fondo: arriba del todo la barra es transparente
+    barraSuperior.style.backgroundColor = !enPortada ? backgroundColor : scrollY > 4 ? 'var(--lila)' : 'transparent';
+    barraSuperior.style.color = color;
+  }
+  addEventListener('scroll', pintarBarra, { passive: true });
+  addEventListener('resize', pintarBarra);
+  pintarBarra();
 
   /* Pedido */
   $('productos').innerHTML = PRODUCTOS.map(([id, nombre]) => `
