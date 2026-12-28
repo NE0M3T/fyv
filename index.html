@@ -1,1243 +1,594 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estación Creativa | Nuevo Local FYVESTAMPERIA</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estación Creativa | FYVESTAMPERIA, Rengo</title>
+  <meta name="description" content="Stickers, chapitas, llaveros y estampados al momento en poleras, tote bags y tazas. Pasaje Marta Saavedra 272, Rengo.">
+  <meta name="theme-color" content="#CFB3FF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 30 160 170'%3E%3Cpath d='M66 92C64 38 154 38 152 92' fill='none' stroke='%235A2E91' stroke-width='13'/%3E%3Cpath d='M44 92C44 87 50 86 56 87C92 91 128 91 164 87C170 86 176 87 176 92L173 166C172 182 152 190 110 190C68 190 48 182 47 166Z' fill='%235A2E91'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Shrikhand&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@800&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #F4EFEA;
-      --mint-green: #C4F0D2;
-      --bubblegum-pink: #F564B8;
-      --lilac-badge: #A285CA;
-      --ink-black: #1A1A1A;
-      --tray-outer: #7C8185;
-      --tray-mid: #A3A8AC;
-      --tray-inner: #C2C6CA;
-      --tray-highlight: #E0E3E6;
-      --sun-yellow: #FAD643;
-      --tomato-red: #DF3B2B;
-      --sky-blue: #4697D2;
-      --logo-bag-green: #3A8050;
-      --logo-pink-text: #F2B5D4;
+      --lila: #CFB3FF;
+      --lila-claro: #F4EEFF;
+      --morado: #5A2E91;
+      --tinta: #2E1650;
+      --coral: #F482A1;
+      --aqua: #7ACDDF;
+      --titulo: 'MuseoModerno', 'Arial Rounded MT Bold', sans-serif;
+      --margen: clamp(1.25rem, 5vw, 6rem);
+      --salida: cubic-bezier(.23, 1, .32, 1);
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--lila) linear-gradient(115deg, #CFB3FF, #C0A0FE 48%, #DBC8FF) 0 0 / 100% 70rem no-repeat; color: var(--tinta); font: 400 clamp(1.125rem, .7rem + .55vw, 1.3rem)/1.5 'Familjen Grotesk', system-ui, sans-serif; }
+    h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    fieldset { border: 0; min-width: 0; }
+    svg { display: block; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+    h1, h2, .grande { font-family: var(--titulo); font-weight: 800; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+    h2 { font-size: clamp(2.4rem, 5vw, 5rem); }
+    h3 { font-size: 1.3rem; line-height: 1.2; font-weight: 700; }
+    section, footer { padding: clamp(4rem, 8vw, 8rem) var(--margen); }
+    .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [hidden] { display: none !important; }
 
-    * {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
+    /* Borde blanco troquelado de los stickers */
+    .c { fill: #fff; stroke: #fff; stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
+    .sticker { filter: drop-shadow(0 2px 3px rgb(46 22 80 / .28)); overflow: visible; }
+
+    .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .7rem 1.6rem; border: 0; border-radius: 1rem; background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; transition: transform .16s var(--salida), background-color .16s; }
+    .boton:active { transform: scale(.97); }
+    .boton.claro { background: #fff; color: var(--tinta); }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--margen); }
+    .marca { display: flex; align-items: center; gap: .6rem; font-family: var(--titulo); font-weight: 800; font-size: 1.35rem; line-height: 1; text-decoration: none; }
+    .marca svg { width: 2.75rem; }
+    nav { display: flex; gap: clamp(.9rem, 2.4vw, 2.4rem); }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+
+    /* Portada */
+    .portada { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2vw; padding-block: 0; min-height: min(calc(100svh - 5rem), 62rem); overflow: hidden; }
+    .portada h1 { font-size: clamp(2.9rem, 6.3vw, 7.6rem); }
+    .portada .texto { padding-block: 2rem 4rem; }
+    .portada .texto > p { max-width: 32rem; margin-top: 1.6rem; font-size: clamp(1.15rem, 1.4vw, 1.5rem); line-height: 1.4; }
+    .acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .portada .estado { font-weight: 600; font-size: 1.05rem !important; }
+    .bolsa-portada { align-self: end; width: 118%; margin: 0 0 -9% -5%; overflow: visible; }
+
+    /* Pedido */
+    .pedido { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr); gap: clamp(2rem, 4vw, 5rem); padding-block: clamp(2.5rem, 5svh, 4rem); background: var(--lila-claro); }
+    .pedido h2 { font-size: clamp(2.2rem, 3.4vw, 3.8rem); }
+    .pedido h2 + p { margin-top: .5rem; }
+    .plancha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1vw, 1rem); margin-top: 1.5rem; }
+    .producto { position: relative; }
+    .producto [data-agregar] { display: flex; flex-direction: column; align-items: center; gap: .5rem; width: 100%; height: 100%; padding: 1rem .4rem .8rem; border: 0; border-radius: 1.2rem; background: #fff; font-weight: 600; line-height: 1.2; transition: transform .16s var(--salida); }
+    .producto [data-agregar]:active { transform: scale(.97); }
+    .producto .sticker { width: clamp(4rem, 14svh, 9rem); max-width: 80%; transition: transform .25s var(--salida); }
+    .cuenta { position: absolute; top: .6rem; right: .6rem; display: grid; place-items: center; min-width: 2rem; height: 2rem; border-radius: 1rem; background: var(--lila); font-weight: 700; line-height: 1; pointer-events: none; }
+    .cuenta.activa { background: var(--morado); color: #fff; }
+    .producto [data-quitar] { position: absolute; top: .225rem; left: .225rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; }
+    .producto [data-quitar] span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 1rem; background: var(--lila); font-weight: 700; line-height: 1; }
+    @media (hover: hover) { .producto:hover .sticker { transform: rotate(-5deg) scale(1.04); } .boton:hover { background: var(--morado); } .boton.claro:hover { background: var(--lila-claro); } }
+    .lienzo { position: relative; max-width: min(25rem, 38svh); margin-inline: auto; }
+    .lienzo > svg { width: 100%; }
+    #pegados svg { position: absolute; width: 23%; }
+    .bolsa h3 { margin: 1rem 0 .4rem; }
+    .campos { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .bolsa label { display: block; margin-top: .8rem; font-weight: 600; font-size: 1rem; }
+    .bolsa input, .bolsa textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem .9rem; border: 1.5px solid #7C68A0; border-radius: .8rem; background: #fff; }
+    .bolsa .boton { width: 100%; margin-top: 1rem; }
+    .enlace { min-height: 2.75rem; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+    .pie-bolsa { display: flex; justify-content: space-between; gap: 1rem; margin-top: .4rem; }
+    #aviso { min-height: 1.5em; margin-top: .5rem; font-size: 1rem; }
+    .barra { display: none; }
+
+    /* Probador */
+    .probador { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 7rem); background: var(--morado); color: #fff; }
+    .probador :focus-visible { outline-color: #fff; }
+    .probador h2 + p { margin-top: 1.2rem; max-width: 34rem; }
+    .prenda { width: min(100%, 44rem); margin-inline: auto; }
+    .probador fieldset { margin-top: 2rem; }
+    legend { padding: 0 0 .7rem; font-weight: 700; }
+    .opciones { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .opciones label { position: relative; cursor: pointer; }
+    .opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opciones span { display: grid; place-items: center; min-height: 3rem; padding: .4rem 1.2rem; border-radius: .9rem; background: #47217A; font-weight: 600; }
+    .opciones .dibujo { width: 5rem; height: 5rem; padding: .6rem; }
+    .dibujo svg { width: 100%; height: 100%; }
+    .opciones input:checked + span { background: #fff; color: var(--tinta); }
+    .opciones input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+    .nota { margin-top: 1.6rem; font-size: 1rem; }
+
+    /* Recorrido */
+    .recorrido { background: #fff; }
+    .linea { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 4rem; }
+    .linea li { position: relative; padding: 3.6rem 2.5rem 0 0; }
+    .linea li::before { content: ''; position: absolute; top: .75rem; left: 0; right: 0; height: .75rem; background: var(--coral); }
+    .linea li:last-child::before { right: auto; width: 1.1rem; }
+    .linea li::after { content: ''; position: absolute; top: 0; left: 0; width: 2.25rem; height: 2.25rem; border: .6rem solid var(--coral); border-radius: 50%; background: #fff; }
+    .linea p { margin-top: .5rem; }
+
+    .misterio { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 7vw, 8rem); background: var(--aqua); }
+    .misterio .sticker { width: min(100%, 27rem); margin: auto; transform: rotate(-7deg); }
+    .misterio h2, .cajas h2 { font-size: clamp(2.6rem, 6.4vw, 7rem); }
+    .misterio p, .cajas p { max-width: 34rem; margin-top: 1.4rem; font-size: 1.25rem; }
+    .cajas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; background: #EDBFE1; }
+    .contenido-caja { display: flex; justify-content: center; align-items: end; }
+    .contenido-caja svg { width: 27%; margin-inline: -2%; }
+    .contenido-caja svg:nth-child(2) { width: 50%; }
+    .contenido-caja svg:first-child { transform: rotate(-10deg); }
+    .contenido-caja svg:last-child { transform: rotate(9deg); }
+
+    .promos { background: var(--coral); }
+    .promos .grande { font-size: clamp(3rem, 10.4vw, 12.5rem); line-height: .92; }
+    .promos > p { margin-top: 1.4rem; font-size: 1.3rem; font-weight: 600; }
+    .otras { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin-top: 3.5rem; }
+    .otras h3 { font-size: 1.6rem; }
+
+    .visita { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem 6rem; background: #fff; }
+    .visita h2 { font-size: clamp(2.8rem, 6.6vw, 7.4rem); }
+    .visita h2 + p { margin: 1.4rem 0 2rem; font-size: 1.3rem; }
+    .visita dt { font-weight: 700; }
+    .visita dd { margin-bottom: 1.6rem; }
+
+    .preguntas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem 6rem; background: var(--lila-claro); }
+    details { border-bottom: 1.5px solid #CDB8EE; }
+    summary { padding: 1.2rem 0; font-size: 1.3rem; font-weight: 600; cursor: pointer; }
+    details p { max-width: 42rem; padding-bottom: 1.5rem; }
+
+    footer { background: var(--morado); color: #fff; }
+    footer :focus-visible { outline-color: #fff; }
+    footer .grande { display: inline-block; padding-block: .1em; font-size: clamp(2.3rem, 9.4vw, 11.5rem); color: var(--lila); text-decoration: none; }
+    footer .grande + p { margin-top: 2.5rem; }
+
+    @media (max-width: 60rem) {
+      .pedido, .probador, .misterio, .cajas, .visita, .preguntas { grid-template-columns: minmax(0, 1fr); }
+      .portada { min-height: 0; }
+      .linea { grid-template-columns: 1fr; margin-top: 2.5rem; }
+      .linea li { padding: 0 0 2.4rem 3.6rem; }
+      .linea li::before { top: 0; bottom: 0; left: .75rem; right: auto; width: .75rem; height: auto; }
+      .linea li:first-child::before { top: .75rem; }
+      .linea li:last-child { padding-bottom: 0; }
+      footer { padding-bottom: 8rem; }
+      .linea li:last-child::before { width: .75rem; height: 1.1rem; bottom: auto; }
+      .barra { position: fixed; z-index: 5; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); display: flex; box-shadow: 0 6px 20px rgb(46 22 80 / .3); }
     }
-
-    body {
-      background-color: var(--bg-cream);
-      background-image: radial-gradient(#dcd4cc 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: var(--ink-black);
-      font-family: 'Nunito', sans-serif;
-      overflow-x: hidden;
+    @media (max-width: 44rem) {
+      nav a:nth-child(n+3) { display: none; }
+      .marca span { display: none; }
+      .portada { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+      .portada .texto { padding-block: 1rem 0; }
+      .bolsa-portada { width: 108%; margin: 1rem 0 -14% -4%; }
+      .producto [data-agregar] { padding-top: 2.4rem; font-size: .95rem; }
+      .otras { grid-template-columns: 1fr; }
     }
-
-    .retro-script-mint {
-      font-family: 'Shrikhand', cursive;
-      color: var(--mint-green);
-      -webkit-text-stroke: 2.5px var(--ink-black);
-      paint-order: stroke fill;
-      text-shadow: 4px 5px 0px var(--ink-black);
-      letter-spacing: 0.01em;
-    }
-
-    .retro-script-pink {
-      font-family: 'Shrikhand', cursive;
-      color: var(--bubblegum-pink);
-      -webkit-text-stroke: 2.5px var(--ink-black);
-      paint-order: stroke fill;
-      text-shadow: 4px 5px 0px var(--ink-black);
-      letter-spacing: 0.01em;
-    }
-
-    .font-display {
-      font-family: 'Fredoka', sans-serif;
-    }
-
-    .neo-box {
-      border: 3px solid var(--ink-black);
-      box-shadow: 5px 5px 0px var(--ink-black);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .neo-box:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0px var(--ink-black);
-    }
-
-    .neo-btn {
-      border: 3px solid var(--ink-black);
-      box-shadow: 4px 4px 0px var(--ink-black);
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-
-    .neo-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px var(--ink-black);
-    }
-
-    .neo-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink-black);
-    }
-
-    /* Logo en código SVG */
-    .brand-logo-svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .logo-estacion-label {
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      fill: var(--logo-pink-text);
-    }
-
-    .logo-creativa-label {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      fill: var(--logo-pink-text);
-      letter-spacing: -0.02em;
-    }
-
-    /* Bandeja metálica */
-    .cafeteria-tray {
-      background: linear-gradient(145deg, #b5b9bd 0%, #8e9398 50%, #73787c 100%);
-      border: 4px solid var(--ink-black);
-      border-radius: 34px;
-      padding: 18px;
-      box-shadow: 8px 10px 0px var(--ink-black), inset 0 4px 8px rgba(255,255,255,0.45);
-      position: relative;
-    }
-
-    .tray-well {
-      background: linear-gradient(160deg, #989da1 0%, #c6cacd 55%, #d9dcdf 100%);
-      border: 3px solid #4e5255;
-      border-radius: 22px;
-      box-shadow: inset 4px 5px 10px rgba(0, 0, 0, 0.35), inset -3px -3px 6px rgba(255, 255, 255, 0.5);
-      position: relative;
-      transition: transform 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-    }
-
-    .tray-well:hover {
-      transform: scale(1.015);
-      background: linear-gradient(160deg, #a4a9ad 0%, #d2d6d9 55%, #e6e9ec 100%);
-    }
-
-    .sticker-cutout {
-      filter: drop-shadow(0px 3px 0px var(--ink-black)) drop-shadow(0px 4px 6px rgba(0,0,0,0.22));
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .tray-well:hover .sticker-cutout {
-      transform: scale(1.08) rotate(-3deg);
-    }
-
-    .lilac-oval {
-      background-color: var(--lilac-badge);
-      border: 3px solid var(--ink-black);
-      border-radius: 9999px;
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
-    }
-
-    .animate-float {
-      animation: floatSlow 3.5s ease-in-out infinite;
-    }
-
-    .day-passed {
-      position: relative;
-      opacity: 0.72;
-      background-color: #e6dfd8 !important;
-    }
-
-    .passed-stamp {
-      border: 2.5px solid #DF3B2B;
-      color: #DF3B2B;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 8px;
-      transform: rotate(-10deg);
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      background: rgba(255, 255, 255, 0.88);
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- PLANTILLA DE LOGO EN CÓDIGO (SVG) -->
-  <template id="logo-estacion-template">
-    <svg class="brand-logo-svg" viewBox="0 0 220 220" role="img" aria-label="Logo Estación Creativa">
-      <!-- Asa de la bolsa -->
-      <path
-        d="M66 92 C64 38, 154 38, 152 92"
-        fill="none"
-        stroke="#3A8050"
-        stroke-width="11"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <!-- Cuerpo de la bolsa -->
-      <path
-        d="M44 92 C44 87, 50 86, 56 87 C92 91, 128 91, 164 87 C170 86, 176 87, 176 92 L173 166 C172 182, 152 190, 110 190 C68 190, 48 182, 47 166 Z"
-        fill="#3A8050"
-      />
-      <!-- Texto Estación -->
-      <text x="61" y="125" class="logo-estacion-label" font-size="18">Estación</text>
-      <!-- Texto creativa -->
-      <text x="58" y="156" class="logo-creativa-label" font-size="34">creativa</text>
+<!-- Ilustraciones: d-* son dibujos, s-* son stickers con borde troquelado -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="38 40 144 154">
+    <path d="M66 92C64 38 154 38 152 92" fill="none" stroke="#5A2E91" stroke-width="11" stroke-linecap="round"/>
+    <path d="M44 92C44 87 50 86 56 87C92 91 128 91 164 87C170 86 176 87 176 92L173 166C172 182 152 190 110 190C68 190 48 182 47 166Z" fill="#5A2E91"/>
+  </symbol>
+
+  <!-- FV trazado desde la foto de perfil; reemplazar por el original vectorial si existe -->
+  <symbol id="fv" viewBox="0 0 942 942">
+    <circle cx="471" cy="471" r="471" fill="#5A2E91"/>
+    <path fill="#fff" d="M202 745V390C202 310 270 262 355 262C440 262 490 300 520 355L590 490L680 315C697 280 720 264 750 264H787L636 600H548L445 395C425 360 395 341 355 341C300 341 270 375 270 420V497H374C374 535 355 561 318 561H270V690C270 725 240 745 202 745Z"/>
+  </symbol>
+
+  <symbol id="d-tomate" viewBox="0 0 100 100">
+    <path d="M50 26C72 16 92 32 91 57C90 80 72 93 50 93S10 80 9 57C8 32 28 16 50 26Z" fill="#E2402B"/>
+    <path d="M50 8L55 22L74 16L66 29L80 38L61 38L50 53L39 38L20 38L34 29L26 16L45 22Z" fill="#3C9A56"/>
+    <circle cx="35" cy="61" r="4" fill="#2E1650"/><circle cx="65" cy="61" r="4" fill="#2E1650"/>
+    <path d="M43 67Q50 75 57 67" fill="none" stroke="#2E1650" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-gato" viewBox="0 0 100 100">
+    <path d="M12 52L16 12L38 27Q50 23 62 27L84 12L88 52Q90 88 50 88T12 52Z" fill="#F4A44A"/>
+    <path d="M18 44H47L44 58Q32 66 21 58ZM53 44H82L79 58Q68 66 56 58Z" fill="#2E1650"/>
+    <path d="M45 48H55" stroke="#2E1650" stroke-width="4"/>
+    <path d="M42 70Q46 76 50 70Q54 76 58 70" fill="none" stroke="#2E1650" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-nube" viewBox="0 0 100 100">
+    <path d="M25 78A20 20 0 0 1 22 39A28 28 0 0 1 74 34A22 22 0 0 1 77 78Z" fill="#8FCDEB"/>
+    <circle cx="38" cy="54" r="3.8" fill="#2E1650"/><circle cx="62" cy="54" r="3.8" fill="#2E1650"/>
+    <ellipse cx="29" cy="62" rx="5" ry="3.2" fill="#F27FB2"/><ellipse cx="71" cy="62" rx="5" ry="3.2" fill="#F27FB2"/>
+    <path d="M44 60Q50 67 56 60" fill="none" stroke="#2E1650" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-hongo" viewBox="0 0 100 100">
+    <path d="M33 52H67L71 82Q71 93 50 93T29 82Z" fill="#FFE9C9"/>
+    <path d="M7 53C7 -3 93 -3 93 53Q93 60 85 60H15Q7 60 7 53Z" fill="#E2402B"/>
+    <circle cx="31" cy="38" r="8" fill="#FFE9C9"/><circle cx="55" cy="25" r="7" fill="#FFE9C9"/><circle cx="72" cy="43" r="8" fill="#FFE9C9"/>
+    <circle cx="42" cy="72" r="3.2" fill="#2E1650"/><circle cx="58" cy="72" r="3.2" fill="#2E1650"/>
+    <path d="M46 78Q50 82 54 78" fill="none" stroke="#2E1650" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-tulipan" viewBox="0 0 100 100">
+    <path d="M50 50V94" stroke="#3C9A56" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50 92C24 92 20 72 20 62C38 62 50 74 50 92C50 74 62 62 80 62C80 72 76 92 50 92Z" fill="#3C9A56"/>
+    <path d="M24 10L38 22L50 5L62 22L76 10C82 38 72 58 50 58S18 38 24 10Z" fill="#EE5C9B"/>
+    <path d="M50 5L62 22C62 40 58 50 50 58C42 50 38 40 38 22Z" fill="#F58CBA"/>
+  </symbol>
+
+  <symbol id="s-tomate" viewBox="-8 -8 116 116"><path class="c" d="M50 8L74 16Q92 30 91 57C90 80 72 93 50 93S10 80 9 57Q8 30 26 16Z"/><use href="#d-tomate" width="100" height="100"/></symbol>
+  <symbol id="s-gato" viewBox="-8 -8 116 116"><path class="c" d="M12 52L16 12L38 27Q50 23 62 27L84 12L88 52Q90 88 50 88T12 52Z"/><use href="#d-gato" width="100" height="100"/></symbol>
+  <symbol id="s-nube" viewBox="-8 -8 116 116"><path class="c" d="M25 78A20 20 0 0 1 22 39A28 28 0 0 1 74 34A22 22 0 0 1 77 78Z"/><use href="#d-nube" width="100" height="100"/></symbol>
+  <symbol id="s-hongo" viewBox="-8 -8 116 116"><path class="c" d="M7 53C7 -3 93 -3 93 53Q93 60 85 60H68L71 82Q71 93 50 93T29 82L32 60H15Q7 60 7 53Z"/><use href="#d-hongo" width="100" height="100"/></symbol>
+  <symbol id="s-tulipan" viewBox="-8 -8 116 116"><path class="c" d="M24 10L38 22L50 5L62 22L76 10C82 38 72 55 55 58V70Q66 62 80 62C80 72 76 92 50 94C24 92 20 72 20 62Q34 62 45 70V58C28 55 18 38 24 10Z"/><use href="#d-tulipan" width="100" height="100"/></symbol>
+
+  <!-- Productos -->
+  <symbol id="s-stickers" viewBox="-8 -8 116 116">
+    <rect class="c" x="12" y="4" width="76" height="92" rx="8"/><rect x="12" y="4" width="76" height="92" rx="8" fill="#BFE3F1"/>
+    <use href="#s-tomate" x="15" y="9" width="37" height="37"/><use href="#s-gato" x="49" y="13" width="36" height="36"/>
+    <use href="#s-hongo" x="15" y="50" width="37" height="37"/><use href="#s-tulipan" x="49" y="53" width="36" height="36"/>
+  </symbol>
+  <symbol id="s-taza" viewBox="-8 -8 116 116">
+    <path d="M64 34H73Q91 34 91 52T73 70H64" fill="none" stroke="#fff" stroke-width="20"/>
+    <path class="c" d="M6 17A31 9 0 0 1 68 17V72Q68 91 49 91H25Q6 91 6 72Z"/>
+    <path d="M64 34H73Q91 34 91 52T73 70H64" fill="none" stroke="#A57EF0" stroke-width="9"/>
+    <path d="M6 17H68V72Q68 91 49 91H25Q6 91 6 72Z" fill="#C0A0FE"/>
+    <ellipse cx="37" cy="17" rx="31" ry="9" fill="#DBC8FF"/><ellipse cx="37" cy="17.5" rx="25" ry="5.5" fill="#8458BF"/>
+    <use href="#d-nube" x="14" y="33" width="46" height="46"/>
+  </symbol>
+  <symbol id="s-tote" viewBox="-8 -8 116 116">
+    <path class="c" d="M18 34H33V20Q33 5 50 5T67 20V34H82L86 95H14Z"/>
+    <path d="M33 38V20Q33 5 50 5T67 20V38" fill="none" stroke="#D9BE8E" stroke-width="6"/>
+    <path d="M18 34H82L86 95H14Z" fill="#F6E3BF"/><use href="#d-tomate" x="28" y="42" width="44" height="44"/>
+  </symbol>
+  <symbol id="s-polera" viewBox="-8 -8 116 116">
+    <path class="c" d="M34 8Q50 20 66 8L98 26L88 48L77 43V94H23V43L12 48L2 26Z"/>
+    <path d="M34 8Q50 20 66 8L98 26L88 48L77 43V94H23V43L12 48L2 26Z" fill="#F4B7C4"/>
+    <path d="M34 8Q50 20 66 8" fill="none" stroke="#F2789A" stroke-width="5"/><use href="#d-hongo" x="31" y="34" width="38" height="38"/>
+  </symbol>
+  <symbol id="s-chapita" viewBox="-8 -8 116 116">
+    <circle class="c" cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="45" fill="#7ACDDF"/>
+    <use href="#d-gato" x="20" y="21" width="60" height="60"/>
+    <path d="M15 40Q22 18 44 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="s-llavero" viewBox="-8 -8 116 116">
+    <circle class="c" cx="50" cy="16" r="13"/><rect class="c" x="22" y="34" width="56" height="62" rx="16"/>
+    <circle cx="50" cy="16" r="11" fill="none" stroke="#9AA7A0" stroke-width="5"/><path d="M50 26V40" stroke="#9AA7A0" stroke-width="6"/>
+    <rect x="22" y="34" width="56" height="62" rx="16" fill="#CDEBD6"/><use href="#d-tulipan" x="28" y="43" width="44" height="48"/>
+  </symbol>
+  <symbol id="s-estampado" viewBox="-8 -8 116 116">
+    <path class="c" d="M12 14Q12 6 20 6H80Q88 6 88 14V94H12Z"/>
+    <path d="M12 14Q12 6 20 6H80Q88 6 88 14V94H12Z" fill="#E2402B"/>
+    <path d="M12 50H88V94H12Z" fill="#FFE9C9"/><path d="M12 50H88V58H12Z" fill="#9AA7A0"/>
+    <rect x="30" y="20" width="40" height="12" rx="6" fill="#fff"/><use href="#d-nube" x="32" y="58" width="36" height="36"/>
+  </symbol>
+  <symbol id="s-misterio" viewBox="-8 -8 116 116">
+    <path class="c" d="M14 14L24 6L34 14L44 6L54 14L64 6L74 14L86 6V95H14Z"/>
+    <path d="M14 14L24 6L34 14L44 6L54 14L64 6L74 14L86 6V95H14Z" fill="#8E6CC4"/>
+    <path d="M74 14L86 6V95H76Z" fill="#7352A8"/>
+    <path d="M32 43Q32 27 46 27T60 42Q60 50 52 54Q46 57 46 65" fill="none" stroke="#FFD149" stroke-width="10" stroke-linecap="round"/><circle cx="46" cy="80" r="6" fill="#FFD149"/>
+  </symbol>
+  <symbol id="s-caja" viewBox="-8 -8 116 116">
+    <path class="c" d="M8 34H92V52H86V95H14V52H8Z"/><path class="c" d="M50 34C22 36 20 8 34 8Q46 8 50 34Q54 8 66 8C80 8 78 36 50 34Z"/>
+    <rect x="14" y="48" width="72" height="47" fill="#8458BF"/><rect x="8" y="34" width="84" height="18" rx="3" fill="#5A2E91"/><path d="M42 34H58V95H42Z" fill="#F58CBA"/>
+    <path d="M50 34C22 36 20 8 34 8Q46 8 50 34Q54 8 66 8C80 8 78 36 50 34Z" fill="none" stroke="#EE5C9B" stroke-width="8" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="marca" href="#inicio" aria-label="Estación creativa, inicio"><svg viewBox="0 0 942 942" aria-hidden="true"><use href="#fv"/></svg><span>Estación creativa</span></a>
+  <nav aria-label="Principal">
+    <a href="#pedido">Pedido</a>
+    <a href="#visita">Cómo llegar</a>
+    <a href="#estampado">Estampado</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="texto">
+      <h1>Elige un diseño y lo estampamos al momento</h1>
+      <p>En tu polera, tote bag o taza. También hay stickers, chapitas y llaveros en nuestro local de Rengo.</p>
+      <div class="acciones">
+        <a class="boton" href="#pedido">Arma tu pedido</a>
+        <a class="boton claro" href="#visita">Cómo llegar</a>
+      </div>
+      <p class="estado" data-estado>La edición del 19 al 24 de diciembre ya terminó. Escríbenos por Instagram para coordinar tu pedido.</p>
+    </div>
+    <svg class="bolsa-portada" viewBox="30 38 160 156" role="img" aria-label="Bolsa morada de Estación creativa cubierta de stickers">
+      <use href="#logo" x="38" y="40" width="144" height="154"/>
+      <g fill="#fff" font-family="MuseoModerno, sans-serif" font-weight="800" text-anchor="middle">
+        <text x="85" y="117" font-size="15">Estación</text><text x="110" y="143" font-size="31">creativa</text>
+      </g>
+      <g class="sticker">
+        <use href="#s-tomate" x="133" y="91" width="34" height="34" transform="rotate(12 150 108)"/>
+        <use href="#s-gato" x="54" y="149" width="33" height="33" transform="rotate(-10 70 165)"/>
+        <use href="#s-nube" x="92" y="149" width="31" height="31" transform="rotate(5 107 164)"/>
+        <use href="#s-hongo" x="129" y="146" width="34" height="34" transform="rotate(13 146 163)"/>
+        <use href="#s-tulipan" x="33" y="66" width="31" height="31" transform="rotate(-16 48 81)"/>
+      </g>
     </svg>
-  </template>
+  </section>
 
-  <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
-  <header class="sticky top-0 z-40 bg-[#F4EFEA]/95 backdrop-blur-sm border-b-4 border-[#1A1A1A]">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <a href="#inicio" class="flex items-center gap-2.5 group">
-        <span class="logo-slot w-10 h-10 rounded-xl bg-white border-2 border-[#1A1A1A] p-0.5 shadow-[2px_2px_0px_#1A1A1A] flex items-center justify-center overflow-hidden"></span>
-        <span class="font-display font-bold text-lg tracking-tight">ESTACIÓN CREATIVA</span>
-      </a>
-
-      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-extrabold">
-        <a href="#cuenta-regresiva" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] hover:bg-[#C4F0D2] transition">Días</a>
-        <a href="#paso-a-paso" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] hover:bg-[#FAD643] transition">Paso a Paso</a>
-        <a href="#productos" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] hover:bg-[#F564B8] hover:text-white transition">Catálogo</a>
-        <a href="#arma-tu-box" class="px-3 py-1.5 rounded-full bg-[#C4F0D2] border-2 border-[#1A1A1A] hover:bg-[#A285CA] hover:text-white transition">Pedido & Box</a>
-        <a href="#info-feria" class="px-3 py-1.5 rounded-full bg-[#FAD643] border-2 border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition">Nuevo Local</a>
-      </nav>
+  <section class="pedido" id="pedido">
+    <div>
+      <h2>Arma tu pedido</h2>
+      <p>Toca un producto para agregarlo. Diseño, precio y retiro se coordinan por Instagram.</p>
+      <ul class="plancha" id="productos"></ul>
+      <noscript><p>Para hacer un pedido, escríbenos a <a href="https://www.instagram.com/fyvestamperia/">@fyvestamperia</a>.</p></noscript>
     </div>
-  </header>
-
-  <main id="inicio" class="flex-grow">
-
-    <!-- HERO INSPIRADO EN EL FLYER -->
-    <section class="max-w-4xl mx-auto px-4 pt-6 pb-10 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] mb-3 text-xs sm:text-sm font-extrabold tracking-wide uppercase">
-        <span>✨ NUEVO LOCAL FYVESTAMPERIA • VILLA PARQUE SAN MARTÍN ✨</span>
+    <div class="bolsa" id="bolsa" tabindex="-1">
+      <div class="lienzo" aria-hidden="true">
+        <svg viewBox="0 0 144 154"><use href="#logo"/></svg>
+        <div id="pegados"></div>
       </div>
-
-      <!-- LOGO EN CÓDIGO PRINCIPAL -->
-      <div class="flex justify-center mb-2">
-        <div class="logo-slot w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border-3 border-[#1A1A1A] p-1.5 shadow-[4px_4px_0px_#1A1A1A] animate-float flex items-center justify-center overflow-hidden"></div>
+      <h3>Tu bolsa <span id="total"></span></h3>
+      <p id="resumen"></p>
+      <div class="campos">
+        <label>Nombre (opcional)<input id="nombre" autocomplete="given-name" maxlength="60"></label>
+        <label>Nota (opcional)<input id="nota" maxlength="200"></label>
       </div>
-
-      <!-- TÍTULO ESTACIÓN -->
-      <div class="relative z-20 -mb-6 sm:-mb-9 select-none">
-        <h1 class="retro-script-mint text-6xl sm:text-8xl md:text-[6.2rem] leading-none">
-          Estación
-        </h1>
+      <button class="boton" id="enviar" type="button">Copiar y abrir Instagram</button>
+      <div class="pie-bolsa">
+        <button class="enlace" id="copiar" type="button">Solo copiar</button>
+        <button class="enlace" id="vaciar" type="button" hidden>Vaciar bolsa</button>
       </div>
-
-      <!-- BANDEJA METÁLICA INTERACTIVA -->
-      <div class="relative max-w-xl mx-auto my-2">
-
-        <!-- ETIQUETA OVALADA LILA -->
-        <div class="lilac-oval px-5 py-2 sm:px-7 sm:py-2.5 inline-block absolute -top-4 -right-1 sm:-right-6 z-30 animate-float">
-          <p class="font-display font-bold text-white text-base sm:text-xl leading-tight tracking-wide drop-shadow-[1px_2px_0px_#1A1A1A]">
-            19 AL 24
-          </p>
-          <p class="text-[10px] sm:text-xs font-black text-white tracking-widest uppercase drop-shadow-[1px_1px_0px_#1A1A1A]">
-            DICIEMBRE
-          </p>
-        </div>
-
-        <div class="cafeteria-tray">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white drop-shadow-[1px_1px_0px_#1A1A1A] mb-2">
-            👆 Toca cada compartimento de la bandeja para descubrir lo que tenemos en el local
-          </p>
-
-          <!-- GRILLA DE 6 COMPARTIMENTOS -->
-          <div class="grid grid-cols-12 gap-3 sm:gap-4">
-
-            <!-- COLUMNA IZQUIERDA LARGA: Stickers y Chapitas -->
-            <button onclick="openTrayModal('stickers')" class="tray-well col-span-4 row-span-2 p-3 flex flex-col items-center justify-between min-h-[250px] sm:min-h-[300px] text-left group" title="Ver Stickers y Chapitas">
-              <div class="w-full flex flex-col items-center gap-2 sm:gap-3">
-                <svg class="w-12 h-12 sm:w-14 sm:h-14 sticker-cutout" viewBox="0 0 100 100">
-                  <circle cx="50" cy="54" r="38" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-                  <circle cx="50" cy="55" r="31" fill="#DF3B2B" stroke="#1A1A1A" stroke-width="3"/>
-                  <path d="M50 22 L42 35 L27 31 L37 43 L28 53 L44 48 L50 60 L56 48 L72 53 L63 43 L73 31 L58 35 Z" fill="#37A34A" stroke="#1A1A1A" stroke-width="2.5"/>
-                  <circle cx="38" cy="60" r="3" fill="#1A1A1A"/>
-                  <circle cx="62" cy="60" r="3" fill="#1A1A1A"/>
-                  <path d="M46 63 Q50 67 54 63" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-
-                <svg class="w-12 h-12 sm:w-14 sm:h-14 sticker-cutout" viewBox="0 0 100 100">
-                  <path d="M22 45 L25 18 L43 32 Q50 30 57 32 L75 18 L78 45 Q84 62 72 74 Q50 85 28 74 Q16 62 22 45 Z" fill="#F6E5D6" stroke="#1A1A1A" stroke-width="4"/>
-                  <polygon points="24,46 47,46 44,60 27,60" fill="#1A1A1A"/>
-                  <polygon points="53,46 76,46 73,60 56,60" fill="#1A1A1A"/>
-                  <line x1="47" y1="49" x2="53" y2="49" stroke="#1A1A1A" stroke-width="3"/>
-                  <path d="M45 66 Q50 71 55 66" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-
-                <svg class="w-12 h-14 sm:w-14 sm:h-16 sticker-cutout" viewBox="0 0 100 120">
-                  <rect x="25" y="12" width="50" height="96" rx="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-                  <rect x="33" y="34" width="34" height="64" rx="8" fill="#59C3C3" stroke="#1A1A1A" stroke-width="3"/>
-                  <rect x="31" y="20" width="38" height="16" rx="6" fill="#E87A90" stroke="#1A1A1A" stroke-width="3"/>
-                  <polygon points="50,55 54,64 63,64 56,70 58,79 50,74 42,79 44,70 37,64 46,64" fill="#FAD643" stroke="#1A1A1A" stroke-width="2"/>
-                </svg>
-              </div>
-              <span class="mt-2 inline-block bg-[#FAD643] text-[#1A1A1A] text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">
-                Stickers & Chapitas
-              </span>
-            </button>
-
-            <!-- COLUMNA CENTRAL SUPERIOR: Llaveros -->
-            <button onclick="openTrayModal('llaveros')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[120px] sm:min-h-[142px]" title="Ver Llaveros">
-              <div class="flex items-center justify-center gap-2 my-auto">
-                <svg class="w-12 h-14 sm:w-14 sm:h-16 sticker-cutout" viewBox="0 0 100 120">
-                  <circle cx="50" cy="14" r="8" fill="none" stroke="#1A1A1A" stroke-width="3.5"/>
-                  <path d="M30 42 C30 28 42 28 50 38 C58 28 70 28 70 42 C70 62 50 70 50 70 C50 70 30 62 30 42 Z" fill="#F26B7A" stroke="#1A1A1A" stroke-width="3.5"/>
-                  <path d="M50 70 L50 104 M50 92 L34 78 M50 92 L66 78" stroke="#4CA64C" stroke-width="6" stroke-linecap="round"/>
-                </svg>
-                <svg class="w-12 h-14 sm:w-14 sm:h-16 sticker-cutout" viewBox="0 0 100 120">
-                  <path d="M20 58 C20 26 80 26 80 58 Z" fill="#DF3B2B" stroke="#1A1A1A" stroke-width="3.5"/>
-                  <circle cx="38" cy="43" r="6" fill="#F7EAD9"/>
-                  <circle cx="62" cy="43" r="6" fill="#F7EAD9"/>
-                  <circle cx="50" cy="33" r="5" fill="#F7EAD9"/>
-                  <rect x="36" y="58" width="28" height="28" rx="10" fill="#F7EAD9" stroke="#1A1A1A" stroke-width="3.5"/>
-                  <circle cx="44" cy="70" r="2.5" fill="#1A1A1A"/>
-                  <circle cx="56" cy="70" r="2.5" fill="#1A1A1A"/>
-                </svg>
-              </div>
-              <span class="bg-[#C4F0D2] text-[#1A1A1A] text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">
-                Llaveros
-              </span>
-            </button>
-
-            <!-- COLUMNA DERECHA SUPERIOR: Tote Bags y Poleras -->
-            <button onclick="openTrayModal('textil')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[120px] sm:min-h-[142px]" title="Ver Tote Bags y Poleras">
-              <svg class="w-16 h-16 sm:w-20 sm:h-20 sticker-cutout my-auto" viewBox="0 0 110 120">
-                <path d="M38 38 L38 18 C38 10 72 10 72 18 L72 38" fill="none" stroke="#E8DEC8" stroke-width="6"/>
-                <path d="M38 38 L38 18 C38 10 72 10 72 18 L72 38" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>
-                <rect x="24" y="36" width="62" height="72" rx="4" fill="#EFE6D5" stroke="#1A1A1A" stroke-width="3.5"/>
-                <circle cx="42" cy="56" r="7" fill="#DF3B2B"/>
-                <circle cx="66" cy="54" r="7" fill="#37A34A"/>
-                <circle cx="43" cy="80" r="7" fill="#FAD643"/>
-                <circle cx="67" cy="78" r="7" fill="#4697D2"/>
-                <circle cx="55" cy="95" r="6" fill="#F564B8"/>
-              </svg>
-              <span class="bg-[#F564B8] text-white text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">
-                Tote Bags & Poleras
-              </span>
-            </button>
-
-            <!-- COMPARTIMENTO CENTRAL MEDIO: Estampados Personalizados -->
-            <button onclick="openTrayModal('estampados')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[115px] sm:min-h-[142px]" title="Estampados Personalizados">
-              <svg class="w-16 h-12 sm:w-20 sm:h-14 sticker-cutout my-auto" viewBox="0 0 120 80">
-                <path d="M30 62 H90 A18 18 0 0 0 92 27 A24 24 0 0 0 46 22 A20 20 0 0 0 30 62 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-                <circle cx="48" cy="45" r="3" fill="#1A1A1A"/>
-                <circle cx="72" cy="45" r="3" fill="#1A1A1A"/>
-                <ellipse cx="40" cy="50" rx="4" ry="2.5" fill="#F564B8"/>
-                <ellipse cx="80" cy="50" rx="4" ry="2.5" fill="#F564B8"/>
-                <path d="M56 48 Q60 52 64 48" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-              <span class="bg-white text-[#1A1A1A] text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">
-                Estampado al Instante
-              </span>
-            </button>
-
-            <!-- COMPARTIMENTO DERECHA MEDIO: Tazas y Bolsas Misteriosas -->
-            <button onclick="openTrayModal('sorpresas')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[115px] sm:min-h-[142px]" title="Tazas y Bolsas Misteriosas">
-              <svg class="w-14 h-14 sm:w-16 sm:h-16 sticker-cutout my-auto" viewBox="0 0 100 110">
-                <path d="M50 66 C22 48 16 24 34 16 C43 12 50 22 50 22 C50 22 57 12 66 16 C84 24 78 48 50 66 Z" fill="#D8CEF0" stroke="#1A1A1A" stroke-width="3.5"/>
-                <path d="M50 58 C29 44 25 27 37 22 C43 19 50 27 50 27 C50 27 57 19 63 22 C75 27 71 44 50 58 Z" fill="#E6F4FA" stroke="#1A1A1A" stroke-width="2"/>
-                <rect x="45" y="64" width="10" height="34" rx="5" fill="#D8CEF0" stroke="#1A1A1A" stroke-width="3.5"/>
-              </svg>
-              <span class="bg-[#A285CA] text-white text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">
-                Tazas & Mystery Bags
-              </span>
-            </button>
-
-            <!-- COMPARTIMENTO INFERIOR ANCHO: Boxes y Cajas de Regalo -->
-            <button onclick="openTrayModal('boxes')" class="tray-well col-span-12 p-3 flex flex-wrap items-center justify-between gap-2" title="Boxes y Cajas de Regalo">
-              <div class="flex items-center gap-3">
-                <span class="text-2xl sm:text-3xl">🎁</span>
-                <div class="text-left">
-                  <p class="font-display font-bold text-sm sm:text-base text-[#1A1A1A] leading-tight">
-                    Boxes & Cajas Armables para tus Regalos
-                  </p>
-                  <p class="text-xs font-bold text-[#2b2b2b]">
-                    Llévate todo empacado listo para regalar o coleccionar
-                  </p>
-                </div>
-              </div>
-              <span class="bg-[#FAD643] text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A]">
-                Ver Detalles →
-              </span>
-            </button>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- TÍTULO CREATIVA -->
-      <div class="relative z-20 -mt-5 sm:-mt-8 select-none">
-        <h2 class="retro-script-pink text-6xl sm:text-8xl md:text-[6.2rem] leading-none">
-          creativa
-        </h2>
-      </div>
-
-      <!-- SUBTÍTULO INFERIOR DEL FLYER -->
-      <div class="mt-4">
-        <p class="font-display font-bold text-lg sm:text-2xl tracking-wider uppercase text-[#1A1A1A]">
-          NUEVO LOCAL FYVESTAMPERIA • PASAJE MARTA SAAVEDRA 272
-        </p>
-        <p class="text-sm sm:text-base font-bold text-neutral-700 max-w-xl mx-auto mt-1">
-          Villa Parque San Martín, Rengo — 19 al 24 de diciembre (10:00 a 21:00 hrs; día 24 hasta las 14:00 hrs).
-        </p>
-
-        <div class="mt-5 flex flex-wrap justify-center gap-3">
-          <a href="#arma-tu-box" class="neo-btn bg-[#F564B8] text-white font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg">
-            🎁 Crear Pedido por DM
-          </a>
-          <a href="#info-feria" class="neo-btn bg-[#C4F0D2] text-[#1A1A1A] font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg">
-            📍 Cómo llegar & Horarios
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 1: CUENTA REGRESIVA Y RASTREADOR DE DÍAS (19 AL 24 DIC) -->
-    <section id="cuenta-regresiva" class="max-w-5xl mx-auto px-4 py-8">
-      <div class="neo-box bg-white rounded-3xl p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-3 border-[#1A1A1A] pb-5">
-          <div>
-            <span class="inline-block bg-[#A285CA] text-white text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-              ⏳ Calendario en Vivo
-            </span>
-            <h3 id="countdown-heading" class="font-display font-bold text-2xl sm:text-3xl text-[#1A1A1A]">
-              ¡Falta muy poco para abrir el nuevo local!
-            </h3>
-            <p id="countdown-subtext" class="text-sm font-bold text-neutral-600 mt-1">
-              19 al 24 de diciembre en Pasaje Marta Saavedra 272 • Horario: 10:00 a 21:00 hrs (día 24 hasta las 14:00 hrs).
-            </p>
-          </div>
-
-          <!-- CONTADOR REGRESIVO -->
-          <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-            <div class="bg-[#C4F0D2] border-3 border-[#1A1A1A] rounded-2xl px-3 py-2 shadow-[3px_3px_0px_#1A1A1A]">
-              <span id="cd-days" class="font-display font-bold text-2xl sm:text-3xl block leading-none">00</span>
-              <span class="text-[10px] sm:text-xs font-black uppercase">Días</span>
-            </div>
-            <div class="bg-[#F564B8] text-white border-3 border-[#1A1A1A] rounded-2xl px-3 py-2 shadow-[3px_3px_0px_#1A1A1A]">
-              <span id="cd-hours" class="font-display font-bold text-2xl sm:text-3xl block leading-none">00</span>
-              <span class="text-[10px] sm:text-xs font-black uppercase">Horas</span>
-            </div>
-            <div class="bg-[#FAD643] border-3 border-[#1A1A1A] rounded-2xl px-3 py-2 shadow-[3px_3px_0px_#1A1A1A]">
-              <span id="cd-mins" class="font-display font-bold text-2xl sm:text-3xl block leading-none">00</span>
-              <span class="text-[10px] sm:text-xs font-black uppercase">Min</span>
-            </div>
-            <div class="bg-[#F4EFEA] border-3 border-[#1A1A1A] rounded-2xl px-3 py-2 shadow-[3px_3px_0px_#1A1A1A]">
-              <span id="cd-secs" class="font-display font-bold text-2xl sm:text-3xl block leading-none">00</span>
-              <span class="text-[10px] sm:text-xs font-black uppercase">Seg</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- BARRA DE PROGRESO DE LOS 6 DÍAS (19 AL 24 DIC) -->
-        <div class="mt-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h4 class="font-display font-bold text-lg flex items-center gap-2">
-              <span>🗓️ Estado de los días (19 al 24 Dic):</span>
-              <span id="days-remaining-pill" class="text-xs font-black bg-[#C4F0D2] px-3 py-1 rounded-full border-2 border-[#1A1A1A]">
-                6 días disponibles
-              </span>
-            </h4>
-
-            <div class="flex items-center gap-1.5 text-xs">
-              <span class="font-bold text-neutral-500">Vista previa fecha:</span>
-              <select id="date-simulator" onchange="updateCalendarState()" class="bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-lg px-2 py-1 font-bold text-xs cursor-pointer">
-                <option value="auto">Fecha real de hoy</option>
-                <option value="2026-12-17T16:16:00">Hoy (17 Dic - Previa)</option>
-                <option value="2026-12-19T12:00:00">Día 1 (19 Dic - Apertura 10:00)</option>
-                <option value="2026-12-21T16:00:00">Día 3 (21 Dic - 10:00 a 21:00)</option>
-                <option value="2026-12-24T11:30:00">Día 6 (24 Dic - Hasta las 14:00)</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 2: EL PASO A PASO DENTRO DEL LOCAL -->
-    <section id="paso-a-paso" class="max-w-5xl mx-auto px-4 py-8">
-      <div class="text-center mb-7">
-        <span class="inline-block bg-[#FAD643] text-[#1A1A1A] text-xs font-black px-3.5 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-          ✨ Experiencia en el Local ✨
-        </span>
-        <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A]">
-          ¿Cómo funciona la Estación Creativa?
-        </h3>
-        <p class="text-sm sm:text-base font-bold text-neutral-700 mt-1">
-          Sigue estos 4 pasos cuando visites el nuevo local de FYVESTAMPERIA en Pasaje Marta Saavedra 272:
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="neo-box bg-[#C4F0D2] rounded-3xl p-5 flex flex-col justify-between relative">
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-white border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
-              1
-            </div>
-            <h4 class="font-display font-bold text-xl mb-2">Explora la Bandeja</h4>
-            <p class="text-sm font-bold text-neutral-800 leading-relaxed">
-              Recorre nuestras mesas repletas de <strong>stickers</strong>, chapitas, llaveros personalizados y llaveros de muchos diseños, nuestras icónicas tote bags y poleras estampadas con diseños originales, y tazas.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/20 text-xs font-black uppercase">
-            👀 Mira, toca y elige tus favoritos
-          </div>
-        </div>
-
-        <div class="neo-box bg-white rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-[#F564B8] text-white border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
-              2
-            </div>
-            <h4 class="font-display font-bold text-xl mb-2">Personaliza en Vivo</h4>
-            <p class="text-sm font-bold text-neutral-800 leading-relaxed">
-              Elige entre todos los diseños disponibles dentro del local para estampar tu polera, tote bag o taza al momento.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/20 text-xs font-black uppercase text-[#F564B8]">
-            🎨 Diseños del local al instante
-          </div>
-        </div>
-
-        <div class="neo-box bg-[#FAD643] rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-white border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
-              3
-            </div>
-            <h4 class="font-display font-bold text-xl mb-2">Prueba tu Suerte</h4>
-            <p class="text-sm font-bold text-neutral-800 leading-relaxed">
-              Atrévete con nuestras <strong>Bolsas Misteriosas (Mystery Bags)</strong>: paquetes sorpresa con productos exclusivos y valor mayor al que pagas.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/20 text-xs font-black uppercase">
-            🎲 ¡Regalos sorpresa garantizados!
-          </div>
-        </div>
-
-        <div class="neo-box bg-[#A285CA] text-white rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-white text-[#1A1A1A] border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
-              4
-            </div>
-            <h4 class="font-display font-bold text-xl mb-2">Ármalo en tu Box</h4>
-            <p class="text-sm font-bold text-white/95 leading-relaxed">
-              Elige una de nuestras <strong>Boxes o Cajas de Regalo</strong> para guardar todas tus compras y llevarte el regalo navideño perfecto listo para entregar.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-white/30 text-xs font-black uppercase">
-            🎁 Listo para poner bajo el árbol
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 3: CATÁLOGO DE PRODUCTOS Y PROMOCIONES -->
-    <section id="productos" class="max-w-5xl mx-auto px-4 py-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-block bg-[#F564B8] text-white text-xs font-black px-3.5 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-            🛍️ Todo lo que encontrarás
-          </span>
-          <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A]">
-            Nuestra Vitrina Creativa
-          </h3>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterProducts('all')" class="filter-btn active neo-btn bg-[#1A1A1A] text-white text-xs font-black px-3.5 py-2 rounded-xl" data-filter="all">Todos</button>
-          <button onclick="filterProducts('papelería')" class="filter-btn neo-btn bg-white text-[#1A1A1A] text-xs font-black px-3.5 py-2 rounded-xl" data-filter="papelería">Stickers & Chapitas</button>
-          <button onclick="filterProducts('textil')" class="filter-btn neo-btn bg-white text-[#1A1A1A] text-xs font-black px-3.5 py-2 rounded-xl" data-filter="textil">Tote Bags, Poleras & Tazas</button>
-          <button onclick="filterProducts('sorpresa')" class="filter-btn neo-btn bg-white text-[#1A1A1A] text-xs font-black px-3.5 py-2 rounded-xl" data-filter="sorpresa">Mystery & Boxes</button>
-        </div>
-      </div>
-
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-      <!-- PROMOCIONES ESPECIALES DEL NUEVO LOCAL -->
-      <div class="mt-8 neo-box bg-[#FAD643] rounded-3xl p-6 sm:p-7">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <span class="bg-[#1A1A1A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
-              🔥 Promos Exclusivas del Nuevo Local
-            </span>
-            <h4 class="font-display font-bold text-2xl sm:text-3xl mt-2">
-              Combos Navideños FYVESTAMPERIA
-            </h4>
-          </div>
-          <a href="#arma-tu-box" class="neo-btn bg-white text-[#1A1A1A] font-display font-bold px-5 py-2.5 rounded-2xl text-sm">
-            Armar mi pedido ↓
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
-          <div class="bg-white border-3 border-[#1A1A1A] rounded-2xl p-4 shadow-[3px_3px_0px_#1A1A1A]">
-            <span class="text-xs font-black bg-[#C4F0D2] px-2.5 py-0.5 rounded-full border border-[#1A1A1A]">PROMO STICKER LOVER</span>
-            <p class="font-display font-bold text-lg mt-2">Lleva 5 Stickers y paga 4</p>
-            <p class="text-xs font-bold text-neutral-600 mt-1">Combina todos los diseños de nuestra estación como quieras.</p>
-          </div>
-
-          <div class="bg-white border-3 border-[#1A1A1A] rounded-2xl p-4 shadow-[3px_3px_0px_#1A1A1A]">
-            <span class="text-xs font-black bg-[#F564B8] text-white px-2.5 py-0.5 rounded-full border border-[#1A1A1A]">COMBO REGALO LISTO</span>
-            <p class="font-display font-bold text-lg mt-2">Taza o Tote Bag + 2 Stickers + Box</p>
-            <p class="text-xs font-bold text-neutral-600 mt-1">Precio especial en tu caja armada lista para entregar esta Navidad.</p>
-          </div>
-
-          <div class="bg-white border-3 border-[#1A1A1A] rounded-2xl p-4 shadow-[3px_3px_0px_#1A1A1A]">
-            <span class="text-xs font-black bg-[#A285CA] text-white px-2.5 py-0.5 rounded-full border border-[#1A1A1A]">SORPRESA EXTRA</span>
-            <p class="font-display font-bold text-lg mt-2">Sticker de regalo por seguirnos</p>
-            <p class="text-xs font-bold text-neutral-600 mt-1">Muestra en el local que sigues a @fyvestamperia y elige un sticker gratis.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 4: CONSTRUCTOR DE PEDIDO Y BOX -> ENVIAR DIRECTO A INSTAGRAM DM -->
-    <section id="arma-tu-box" class="max-w-5xl mx-auto px-4 py-8">
-      <div class="neo-box bg-[#C4F0D2] rounded-3xl p-6 sm:p-8">
-        <div class="text-center max-w-2xl mx-auto mb-6">
-          <span class="inline-block bg-white text-[#1A1A1A] text-xs font-black px-3.5 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-            💌 Pedido Directo a Instagram
-          </span>
-          <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A]">
-            Arma tu Pedido & Box Creativa
-          </h3>
-          <p class="text-sm sm:text-base font-bold text-neutral-800 mt-1">
-            Selecciona tus productos, escribe tu nombre o detalles y envíalo directo por mensaje interno (DM) a <strong>@fyvestamperia</strong>.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3" id="box-builder-items"></div>
-
-          <div class="lg:col-span-5 bg-white border-3 border-[#1A1A1A] rounded-3xl p-5 shadow-[5px_5px_0px_#1A1A1A]">
-            <div class="flex items-center justify-between border-b-2 border-[#1A1A1A] pb-3">
-              <h4 class="font-display font-bold text-xl flex items-center gap-2">
-                <span>🧺 Tu Pedido</span>
-                <span id="box-count" class="bg-[#F564B8] text-white text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">0</span>
-              </h4>
-              <button onclick="clearBox()" class="text-xs font-black underline hover:text-[#DF3B2B]">Vaciar</button>
-            </div>
-
-            <div id="selected-box-list" class="my-4 min-h-[120px] max-h-[210px] overflow-y-auto space-y-2">
-              <p class="text-sm font-bold text-neutral-400 text-center py-7">
-                Aún no agregas productos. ¡Toca los botones de la izquierda para armar tu pedido! ✨
-              </p>
-            </div>
-
-            <div class="space-y-2.5 mb-4">
-              <div>
-                <label for="customer-name" class="block text-xs font-black uppercase text-[#1A1A1A] mb-1">
-                  Tu nombre (opcional)
-                </label>
-                <input id="customer-name" type="text" placeholder="Ej: Vale / @tu_usuario" class="w-full bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:bg-white" />
-              </div>
-              <div>
-                <label for="customer-note" class="block text-xs font-black uppercase text-[#1A1A1A] mb-1">
-                  Nota o diseño del local (opcional)
-                </label>
-                <input id="customer-note" type="text" placeholder="Ej: Talla M, retiro en el local o consulta..." class="w-full bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:bg-white" />
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <button onclick="sendOrderViaInstagramDM()" class="neo-btn w-full bg-[#F564B8] text-white font-display font-bold py-3 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
-                <span>📸 Enviar pedido por DM de Instagram</span>
-              </button>
-              <button onclick="copyBoxList()" class="neo-btn w-full bg-[#FAD643] text-[#1A1A1A] font-display font-bold py-2.5 rounded-2xl text-xs sm:text-sm">
-                📋 Solo copiar texto del pedido
-              </button>
-              <p id="copy-feedback" class="text-center text-xs font-black text-[#37A34A] hidden">
-                ¡Pedido copiado! Si no se pegó solo en el DM, aprieta Pegar y enviar 🎉
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 5: UBICACIÓN, HORARIOS Y CONTACTO -->
-    <section id="info-feria" class="max-w-5xl mx-auto px-4 py-8 pb-14">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="neo-box bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <span class="inline-block bg-[#FAD643] text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-              📍 Nuevo Local FYVESTAMPERIA
-            </span>
-            <h3 class="font-display font-bold text-2xl sm:text-3xl mb-3">
-              Pasaje Marta Saavedra 272
-            </h3>
-            <p class="text-sm sm:text-base font-bold text-neutral-700 leading-relaxed">
-              Te esperamos en el nuevo local de <strong>FYVESTAMPERIA - Estación Creativa</strong> en <strong>Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo</strong>.
-            </p>
-
-            <div class="mt-5 space-y-3">
-              <div class="flex items-start gap-3 bg-[#F4EFEA] p-3.5 rounded-2xl border-2 border-[#1A1A1A]">
-                <span class="text-xl">🗓️</span>
-                <div>
-                  <p class="font-display font-bold text-sm">Fechas de Estación Creativa</p>
-                  <p class="text-xs sm:text-sm font-bold text-neutral-700">Del viernes 19 al jueves 24 de diciembre</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3 bg-[#F4EFEA] p-3.5 rounded-2xl border-2 border-[#1A1A1A]">
-                <span class="text-xl">⏰</span>
-                <div>
-                  <p class="font-display font-bold text-sm">Horario de Atención</p>
-                  <p class="text-xs sm:text-sm font-bold text-neutral-700">19 al 23 dic: 10:00 a 21:00 hrs • 24 dic: 10:00 a 14:00 hrs</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3 bg-[#F4EFEA] p-3.5 rounded-2xl border-2 border-[#1A1A1A]">
-                <span class="text-xl">💳</span>
-                <div>
-                  <p class="font-display font-bold text-sm">Medios de Pago en el Local</p>
-                  <p class="text-xs sm:text-sm font-bold text-neutral-700">Efectivo, Transferencia y Tarjetas (Débito / Crédito)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6">
-            <a href="https://www.google.com/maps/search/?api=1&query=Pasaje+Marta+Saavedra+272+Villa+Parque+San+Martin+Rengo" target="_blank" rel="noopener noreferrer" class="neo-btn block text-center bg-[#F564B8] text-white font-display font-bold py-3 rounded-2xl">
-              🗺️ Abrir en Google Maps
-            </a>
-          </div>
-        </div>
-
-        <div class="neo-box bg-[#A285CA] text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <span class="inline-block bg-white text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-              💬 Dudas Rápidas
-            </span>
-            <h3 class="font-display font-bold text-2xl sm:text-3xl mb-4">
-              Preguntas Frecuentes
-            </h3>
-
-            <div class="space-y-3 text-[#1A1A1A]">
-              <details class="bg-white border-2 border-[#1A1A1A] rounded-2xl p-3.5 shadow-[3px_3px_0px_#1A1A1A]" open>
-                <summary class="font-display font-bold text-sm sm:text-base cursor-pointer">
-                  ¿Cómo funcionan los estampados personalizados?
-                </summary>
-                <p class="text-xs sm:text-sm font-bold text-neutral-700 mt-2">
-                  Puedes elegir entre todos los diseños disponibles dentro del local y lo estampamos en tu polera, tote bag o taza.
-                </p>
-              </details>
-
-              <details class="bg-white border-2 border-[#1A1A1A] rounded-2xl p-3.5 shadow-[3px_3px_0px_#1A1A1A]">
-                <summary class="font-display font-bold text-sm sm:text-base cursor-pointer">
-                  ¿Qué traen las Bolsas Misteriosas?
-                </summary>
-                <p class="text-xs sm:text-sm font-bold text-neutral-700 mt-2">
-                  Cada bolsa sorpresa incluye una selección secreta de stickers, chapitas, llaveros o accesorios de nuestra colección con un valor superior al precio de la bolsa.
-                </p>
-              </details>
-
-              <details class="bg-white border-2 border-[#1A1A1A] rounded-2xl p-3.5 shadow-[3px_3px_0px_#1A1A1A]">
-                <summary class="font-display font-bold text-sm sm:text-base cursor-pointer">
-                  ¿Cómo se envían los pedidos desde la web?
-                </summary>
-                <p class="text-xs sm:text-sm font-bold text-neutral-700 mt-2">
-                  Armas tu lista en la sección de pedido, copias el mensaje automáticamente y se abre nuestro DM de Instagram para coordinar tu encargo o retiro en el local.
-                </p>
-              </details>
-            </div>
-          </div>
-
-          <div class="mt-6 bg-white text-[#1A1A1A] border-3 border-[#1A1A1A] rounded-2xl p-4 shadow-[4px_4px_0px_#1A1A1A] text-center">
-            <p class="font-display font-bold text-base">Escríbenos directo o síguenos</p>
-            <p class="text-xs font-bold text-neutral-600 mb-3">Subimos reposición de stickers y novedades del nuevo local</p>
-            <a href="https://www.instagram.com/fyvestamperia/" target="_blank" rel="noopener noreferrer" class="neo-btn inline-block bg-[#C4F0D2] text-[#1A1A1A] font-display font-bold px-5 py-2 rounded-xl text-sm">
-              📸 @fyvestamperia
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-[#1A1A1A] text-white py-6 px-4 text-center border-t-4 border-[#1A1A1A]">
-    <div class="flex items-center justify-center gap-2.5 mb-2">
-      <span class="logo-slot w-10 h-10 rounded-xl bg-[#F4EFEA] border-2 border-white p-0.5 flex items-center justify-center overflow-hidden"></span>
-      <p class="font-display font-bold text-lg text-[#C4F0D2]">ESTACIÓN CREATIVA • FYVESTAMPERIA</p>
+      <p id="aviso" role="status"></p>
+      <textarea id="manual" rows="7" readonly hidden aria-label="Texto del pedido para copiar"></textarea>
     </div>
-    <p class="text-xs font-bold text-neutral-300 mt-1">Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo • 19 al 24 Dic (10:00 a 21:00; 24 Dic hasta 14:00)</p>
-  </footer>
+  </section>
 
-  <!-- MODAL DE COMPARTIMENTO DE BANDEJA -->
-  <div id="tray-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeTrayModal(event)">
-    <div class="neo-box bg-[#F4EFEA] rounded-3xl max-w-md w-full p-6 relative" onclick="event.stopPropagation()">
-      <button onclick="closeTrayModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F564B8] text-white border-2 border-[#1A1A1A] font-black text-base flex items-center justify-center shadow-[2px_2px_0px_#1A1A1A]">
-        ✕
-      </button>
-      <span id="modal-badge" class="inline-block bg-[#C4F0D2] text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-        Compartimento
-      </span>
-      <h4 id="modal-title" class="font-display font-bold text-2xl text-[#1A1A1A] mb-2">Título</h4>
-      <p id="modal-desc" class="text-sm font-bold text-neutral-700 leading-relaxed mb-4">Descripción</p>
-      <ul id="modal-bullets" class="space-y-2 text-xs sm:text-sm font-bold text-[#1A1A1A] mb-5"></ul>
-      <a href="#arma-tu-box" onclick="closeTrayModal()" class="neo-btn block text-center bg-[#FAD643] text-[#1A1A1A] font-display font-bold py-2.5 rounded-2xl">
-        Agregar a mi Pedido →
-      </a>
+  <section class="probador" id="estampado">
+    <svg class="prenda" viewBox="0 0 400 400" role="img" aria-label="Vista previa del estampado" id="vista">
+      <g data-prenda="polera"><path d="M140 40Q200 82 260 40L388 104L350 194L306 176V370H94V176L50 194L12 104Z" fill="#fff"/><path d="M140 40Q200 82 260 40" fill="none" stroke="#DDD3EE" stroke-width="13"/></g>
+      <g data-prenda="tote" hidden><path d="M140 145V80Q140 20 200 20T260 80V145" fill="none" stroke="#D9BE8E" stroke-width="18"/><path d="M80 130H320L336 380H64Z" fill="#F6E3BF"/></g>
+      <g data-prenda="taza" hidden><path d="M285 140H320Q366 140 366 200T320 262H280" fill="none" stroke="#fff" stroke-width="28"/><path d="M50 80H290V290Q290 350 230 350H110Q50 350 50 290Z" fill="#fff"/><ellipse cx="170" cy="80" rx="120" ry="20" fill="#DDD3EE"/></g>
+      <use id="dibujo" href="#d-gato" x="130" y="130" width="140" height="140"/>
+    </svg>
+    <div>
+      <h2>Tu diseño, estampado en el local</h2>
+      <p>Eliges entre los diseños disponibles y lo estampamos ahí mismo. Prueba aquí cómo cambia una prenda.</p>
+      <form id="probador">
+        <fieldset><legend>Producto</legend><div class="opciones">
+          <label><input type="radio" name="prenda" value="polera" checked><span>Polera</span></label>
+          <label><input type="radio" name="prenda" value="tote"><span>Tote bag</span></label>
+          <label><input type="radio" name="prenda" value="taza"><span>Taza</span></label>
+        </div></fieldset>
+        <fieldset><legend>Diseño de ejemplo</legend><div class="opciones" id="disenos"></div></fieldset>
+      </form>
+      <p class="nota">Estos dibujos son una muestra. Los diseños disponibles se eligen en el local.</p>
     </div>
-  </div>
+  </section>
 
-  <script>
-    const INSTAGRAM_USER = 'fyvestamperia';
-    const NEW_LOCATION_LABEL = 'Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo';
+  <section class="recorrido">
+    <h2>Así es tu visita</h2>
+    <ol class="linea">
+      <li><h3>Mira y elige</h3><p>Recorre las mesas de stickers, chapitas, llaveros, tote bags, poleras y tazas.</p></li>
+      <li><h3>Estampa</h3><p>Escoge un diseño del local para tu polera, tote bag o taza.</p></li>
+      <li><h3>Prueba tu suerte</h3><p>Llévate una bolsa misteriosa con productos sorpresa.</p></li>
+      <li><h3>Arma la caja</h3><p>Guarda todo en una caja de regalo, lista para entregar.</p></li>
+    </ol>
+  </section>
 
-    // Montar logo SVG desde <template id="logo-estacion-template">
-    function mountCodeLogo() {
-      const tpl = document.getElementById('logo-estacion-template');
-      if (!tpl) return;
-      document.querySelectorAll('.logo-slot').forEach(slot => {
-        slot.innerHTML = '';
-        slot.appendChild(tpl.content.cloneNode(true));
-      });
+  <section class="misterio">
+    <svg class="sticker" viewBox="0 0 116 116" aria-hidden="true"><use href="#s-misterio"/></svg>
+    <div>
+      <h2>Bolsas misteriosas</h2>
+      <p>Traen una selección secreta de stickers, chapitas, llaveros o accesorios. Lo que viene adentro siempre vale más que lo que pagas.</p>
+    </div>
+  </section>
+
+  <section class="cajas">
+    <div>
+      <h2>Sale listo para regalar</h2>
+      <p>Hay cajas decoradas en distintos tamaños. Combina una taza, stickers, un llavero y una polera en la misma caja.</p>
+    </div>
+    <div class="contenido-caja" aria-hidden="true">
+      <svg class="sticker" viewBox="0 0 116 116"><use href="#s-taza"/></svg>
+      <svg class="sticker" viewBox="0 0 116 116"><use href="#s-caja"/></svg>
+      <svg class="sticker" viewBox="0 0 116 116"><use href="#s-polera"/></svg>
+    </div>
+  </section>
+
+  <section class="promos">
+    <h2 class="grande">Lleva 5 stickers, paga 4</h2>
+    <p>Combina los diseños como quieras.</p>
+    <div class="otras">
+      <div><h3>Taza o tote bag + 2 stickers + caja</h3><p>Precio especial por el regalo completo.</p></div>
+      <div><h3>Un sticker gratis por seguirnos</h3><p>Muestra en el local que sigues a @fyvestamperia y elige uno.</p></div>
+    </div>
+    <p class="nota" style="font-weight:400;font-size:1rem">Promociones de la edición del 19 al 24 de diciembre. Consulta por Instagram si siguen vigentes.</p>
+  </section>
+
+  <section class="visita" id="visita">
+    <div>
+      <h2>Pasaje Marta Saavedra 272</h2>
+      <p>Villa Parque San Martín, Rengo</p>
+      <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Pasaje+Marta+Saavedra+272+Villa+Parque+San+Martin+Rengo" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+    </div>
+    <dl>
+      <dt>Estado</dt><dd data-estado>La edición del 19 al 24 de diciembre ya terminó. Escríbenos por Instagram para coordinar tu pedido.</dd>
+      <dt>Horario de la edición 2026</dt><dd>Sábado 19 al miércoles 23 de diciembre, 10:00 a 21:00<br>Jueves 24 de diciembre, 10:00 a 14:00</dd>
+      <dt>Medios de pago</dt><dd>Efectivo, transferencia, débito y crédito</dd>
+    </dl>
+  </section>
+
+  <section class="preguntas" id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Cómo funcionan los estampados?</summary><p>Eliges entre todos los diseños disponibles en el local y lo estampamos en tu polera, tote bag o taza.</p></details>
+      <details><summary>¿Qué traen las bolsas misteriosas?</summary><p>Una selección secreta de stickers, chapitas, llaveros o accesorios de nuestra colección, con un valor superior al precio de la bolsa.</p></details>
+      <details><summary>¿Cómo envío mi pedido?</summary><p>Arma tu bolsa en esta página y toca «Copiar y abrir Instagram». Luego pega el texto en un mensaje a @fyvestamperia para coordinar el encargo o retiro.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Síguenos para ver reposiciones y novedades</p>
+  <a class="grande" href="https://www.instagram.com/fyvestamperia/" target="_blank" rel="noopener noreferrer">@fyvestamperia</a>
+  <p>Estación creativa de FYVESTAMPERIA. Pasaje Marta Saavedra 272, Rengo.</p>
+</footer>
+
+<a class="boton barra" id="barra" href="#bolsa" hidden></a>
+
+<script>
+  const INSTAGRAM = 'fyvestamperia';
+
+  // Próxima edición: cambia estas fechas (hora de Chile) y los textos de horario del HTML.
+  const EDICION = [
+    ['2026-12-19', '10:00', '21:00'], ['2026-12-20', '10:00', '21:00'], ['2026-12-21', '10:00', '21:00'],
+    ['2026-12-22', '10:00', '21:00'], ['2026-12-23', '10:00', '21:00'], ['2026-12-24', '10:00', '14:00']
+  ];
+
+  const PRODUCTOS = [
+    ['stickers', 'Pack de stickers'], ['taza', 'Taza estampada'], ['tote', 'Tote bag'],
+    ['polera', 'Polera'], ['chapita', 'Chapita'], ['llavero', 'Llavero'],
+    ['estampado', 'Estampado'], ['misterio', 'Bolsa misteriosa'], ['caja', 'Caja de regalo']
+  ];
+  const DISENOS = [['gato', 'Gato'], ['tomate', 'Tomate'], ['nube', 'Nube'], ['hongo', 'Hongo'], ['tulipan', 'Tulipán']];
+  // Dónde cae cada sticker sobre la bolsa: izquierda %, arriba %, giro
+  const LUGARES = [[13, 40, -9], [39, 43, 6], [65, 39, 11], [16, 67, 8], [41, 70, -7], [63, 66, -12], [27, 53, 14], [53, 55, -5], [28, 77, -14], [54, 79, 9], [9, 54, 4], [70, 53, 7]];
+
+  const $ = id => document.getElementById(id);
+  const sticker = id => `<svg class="sticker" viewBox="0 0 116 116" aria-hidden="true"><use href="#s-${id}"/></svg>`;
+  const nombreDe = id => PRODUCTOS.find(p => p[0] === id)[1];
+  const bolsa = []; // un id por unidad, en el orden en que se agregó
+
+  /* Estado de la edición */
+  function estado(ahora) {
+    const hora = (dia, h) => new Date(`${dia}T${h}:00-03:00`);
+    const proximo = EDICION.find(([dia, , cierra]) => ahora < hora(dia, cierra));
+    if (!proximo) return 'La edición del 19 al 24 de diciembre ya terminó. Escríbenos por Instagram para coordinar tu pedido.';
+    const [dia, abre, cierra] = proximo;
+    if (ahora >= hora(dia, abre)) return `Abierto hoy hasta las ${cierra}.`;
+    const fecha = hora(dia, abre).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Santiago' }).replace(',', '');
+    return `Abrimos el ${fecha} a las ${abre}.`;
+  }
+  function mostrarEstado() {
+    const texto = estado(new Date());
+    document.querySelectorAll('[data-estado]').forEach(e => { e.textContent = texto; });
+  }
+  mostrarEstado();
+  setInterval(mostrarEstado, 60000);
+
+  /* Pedido */
+  $('productos').innerHTML = PRODUCTOS.map(([id, nombre]) => `
+    <li class="producto" data-id="${id}">
+      <button type="button" data-agregar="${id}" aria-label="Agregar ${nombre}">${sticker(id)}${nombre}</button>
+      <span class="cuenta" aria-hidden="true">+</span>
+      <button type="button" data-quitar="${id}" aria-label="Quitar ${nombre}" hidden><span>−</span></button></li>`).join('');
+
+  const cuantos = id => bolsa.filter(x => x === id).length;
+  const lineas = () => PRODUCTOS.filter(([id]) => cuantos(id)).map(([id, nombre]) => `${cuantos(id)} x ${nombre}`);
+
+  // En el teléfono, el acceso a la bolsa se oculta cuando la bolsa ya está a la vista
+  let bolsaVisible = false;
+  const mostrarBarra = () => { $('barra').hidden = !bolsa.length || bolsaVisible; };
+  new IntersectionObserver(([e]) => { bolsaVisible = e.isIntersecting; mostrarBarra(); }).observe($('bolsa'));
+
+  function pintar() {
+    const n = bolsa.length;
+    $('pegados').innerHTML = bolsa.slice(0, LUGARES.length).map((id, i) => {
+      const [x, y, giro] = LUGARES[i];
+      return sticker(id).replace('<svg', `<svg style="left:${x}%;top:${y}%;rotate:${giro}deg"`);
+    }).join('');
+    document.querySelectorAll('.producto').forEach(li => {
+      const c = cuantos(li.dataset.id), marca = li.querySelector('.cuenta');
+      marca.textContent = c || '+';
+      marca.classList.toggle('activa', c > 0);
+      li.querySelector('[data-quitar]').hidden = !c;
+    });
+    $('total').textContent = n ? `(${n})` : '';
+    $('resumen').textContent = n ? lineas().join(', ') : 'Todavía está vacía.';
+    $('vaciar').hidden = !n;
+    mostrarBarra();
+    $('barra').textContent = `Ver tu bolsa (${n})`;
+    $('manual').hidden = true;
+  }
+
+  function volar(desde) {
+    const destino = $('pegados').children[bolsa.length - 1];
+    if (!destino || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const a = desde.getBoundingClientRect(), b = destino.getBoundingClientRect();
+    const enPantalla = b.top < innerHeight && b.bottom > 0;
+    if (!enPantalla) return;
+    destino.animate([
+      { translate: `${a.x + a.width / 2 - b.x - b.width / 2}px ${a.y + a.height / 2 - b.y - b.height / 2}px`, scale: a.width / b.width },
+      { translate: '0 0', scale: 1 }
+    ], { duration: 420, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+  }
+
+  document.addEventListener('click', e => {
+    const boton = e.target.closest('[data-agregar], [data-quitar]');
+    if (!boton) return;
+    const { agregar, quitar } = boton.dataset, id = agregar || quitar;
+    if (agregar) bolsa.push(id);
+    else bolsa.splice(bolsa.lastIndexOf(id), 1);
+    pintar();
+    $('aviso').textContent = `${nombreDe(id)}: ${cuantos(id)} en tu bolsa.`;
+    if (agregar) volar(boton.querySelector('svg'));
+    else if (boton.hidden) boton.parentElement.querySelector('[data-agregar]').focus({ preventScroll: true });
+  });
+  pintar();
+
+  $('vaciar').onclick = () => { bolsa.length = 0; pintar(); $('aviso').textContent = 'Vaciaste la bolsa.'; $('bolsa').focus({ preventScroll: true }); };
+
+  function mensaje() {
+    const nombre = $('nombre').value.trim(), nota = $('nota').value.trim();
+    return `Hola @${INSTAGRAM}, quiero hacer este pedido de Estación creativa:\n\n${lineas().join('\n')}`
+      + (nombre || nota ? '\n' : '') + (nombre ? `\nNombre: ${nombre}` : '') + (nota ? `\nNota: ${nota}` : '');
+  }
+
+  const ENLACE = `<a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener noreferrer">@${INSTAGRAM}</a>`;
+  async function copiar() {
+    if (!bolsa.length) { $('aviso').textContent = 'Agrega al menos un producto a tu bolsa.'; return false; }
+    try {
+      await navigator.clipboard.writeText(mensaje());
+      $('aviso').innerHTML = `Pedido copiado. Pégalo en un mensaje a ${ENLACE}.`;
+      return true;
+    } catch {
+      $('manual').value = mensaje();
+      $('manual').hidden = false;
+      $('manual').select();
+      $('aviso').innerHTML = `No pudimos copiarlo. Copia el texto de abajo y pégalo en un mensaje a ${ENLACE}.`;
+      return false;
     }
+  }
+  $('copiar').onclick = copiar;
+  $('enviar').onclick = async () => {
+    if (await copiar()) window.open(`https://www.instagram.com/${INSTAGRAM}/`, '_blank', 'noopener,noreferrer');
+  };
 
-    // Días del 19 al 24 de diciembre (el 24 cierra a las 14:00 hrs)
-    const feriaDays = [
-      { day: 19, weekday: 'Sábado', closeHour: 21, tag: '🎉 Apertura Local', note: '10:00 a 21:00 hrs' },
-      { day: 20, weekday: 'Domingo', closeHour: 21, tag: '✨ Full Stock', note: '10:00 a 21:00 hrs' },
-      { day: 21, weekday: 'Lunes', closeHour: 21, tag: '🎁 Tarde Creativa', note: '10:00 a 21:00 hrs' },
-      { day: 22, weekday: 'Martes', closeHour: 21, tag: '🔥 Personaliza', note: '10:00 a 21:00 hrs' },
-      { day: 23, weekday: 'Miércoles', closeHour: 21, tag: '⚡ Previa Navidad', note: '10:00 a 21:00 hrs' },
-      { day: 24, weekday: 'Jueves', closeHour: 14, tag: '🎄 Cierre 14:00', note: '10:00 a 14:00 hrs' }
-    ];
+  /* Probador */
+  $('disenos').innerHTML = DISENOS.map(([id, nombre], i) => `
+    <label><input type="radio" name="diseno" value="${id}" ${i ? '' : 'checked'} aria-label="${nombre}"><span class="dibujo"><svg aria-hidden="true"><use href="#d-${id}"/></svg></span></label>`).join('');
+  const POSICION = { polera: [130, 130, 140], tote: [120, 175, 160], taza: [95, 135, 150] };
+  function probar() {
+    const { prenda, diseno } = Object.fromEntries(new FormData($('probador')));
+    document.querySelectorAll('[data-prenda]').forEach(g => g.toggleAttribute('hidden', g.dataset.prenda !== prenda));
+    const [x, y, lado] = POSICION[prenda], d = $('dibujo');
+    d.setAttribute('href', `#d-${diseno}`);
+    d.setAttribute('x', x); d.setAttribute('y', y); d.setAttribute('width', lado); d.setAttribute('height', lado);
+    $('vista').setAttribute('aria-label', `Ejemplo: ${{ polera: 'polera', tote: 'tote bag', taza: 'taza' }[prenda]} con diseño de ${DISENOS.find(x => x[0] === diseno)[1].toLowerCase()}`);
+  }
+  $('probador').onchange = probar;
+  probar();
 
-    const trayDetails = {
-      stickers: {
-        badge: 'Compartimento 1 • Papelería & Pines',
-        title: 'Muchos Stickers & Chapitas',
-        desc: '¡El paraíso de los stickers! Tendremos cientos de diseños ilustrados para que decores tu notebook, termo, celular o agenda.',
-        bullets: [
-          '✨ Stickers individuales y packs temáticos exclusivos',
-          '📌 Chapitas ilustradas para mochilas, estuches y chaquetas',
-          '🔥 Promo: Lleva 5 stickers y paga solo 4'
-        ]
-      },
-      llaveros: {
-        badge: 'Compartimento 2 • Accesorios',
-        title: 'Llaveros Personalizados & Colección',
-        desc: 'Dale personalidad a tus llaves, mochila o bolso con nuestra variedad de llaveros.',
-        bullets: [
-          '🔑 Llaveros personalizados',
-          '✨ Llaveros de muchos diseños',
-          '🎁 Ideales como detalle navideño o regalo amigo secreto'
-        ]
-      },
-      textil: {
-        badge: 'Compartimento 3 • Textil',
-        title: 'Tote Bags & Poleras Estampadas',
-        desc: 'Nuestras icónicas tote bags y poleras estampadas con diseños originales.',
-        bullets: [
-          '👜 Nuestras icónicas tote bags',
-          '👕 Poleras estampadas con diseños originales',
-          '🎨 Puedes elegir entre todos los diseños disponibles dentro del local'
-        ]
-      },
-      estampados: {
-        badge: 'Compartimento 4 • Taller en Vivo',
-        title: 'Estampados Personalizados',
-        desc: 'Elige entre todos los diseños disponibles dentro del local y nosotros estampamos tu producto ahí mismo.',
-        bullets: [
-          '⚡ Estampado rápido con los diseños del local',
-          '🖼️ Variedad de gráficos y estilos ilustrados en el lugar',
-          '💝 Crea un regalo único hecho a tu medida'
-        ]
-      },
-      sorpresas: {
-        badge: 'Compartimento 5 • Regalos & Sorpresas',
-        title: 'Tazas & Bolsas Misteriosas',
-        desc: 'Tazas estampadas llenas de color y nuestras famosas Mystery Bags con regalos sorpresa en su interior.',
-        bullets: [
-          '☕ Tazas estampadas listas para regalar',
-          '🎲 Bolsas Misteriosas con productos sorpresa exclusivos',
-          '🎉 Cada bolsa trae un valor mayor al que pagas'
-        ]
-      },
-      boxes: {
-        badge: 'Compartimento 6 • Empaque Especial',
-        title: 'Boxes & Cajas para tus Compras',
-        desc: 'No te preocupes por envolver: contamos con cajas y boxes diseñadas para armar tu pack de regalos navideños.',
-        bullets: [
-          '📦 Cajas resistentes y decoradas en distintos tamaños',
-          '🎀 Combina taza + stickers + llavero + polera en una sola box',
-          '🎄 Lista para poner directamente bajo el árbol'
-        ]
-      }
-    };
-
-    const catalogProducts = [
-      {
-        id: 'stickers',
-        name: 'Muchos Stickers',
-        category: 'papelería',
-        color: '#FAD643',
-        emoji: '🍓',
-        desc: 'Cientos de stickers originales, ilustraciones exclusivas y packs para decorar todo.'
-      },
-      {
-        id: 'tazas',
-        name: 'Tazas Estampadas',
-        category: 'textil',
-        color: '#C4F0D2',
-        emoji: '☕',
-        desc: 'Tazas de cerámica con estampados vibrantes y diseños listos para regalar.'
-      },
-      {
-        id: 'totebags',
-        name: 'Tote Bags & Poleras',
-        category: 'textil',
-        color: '#F564B8',
-        emoji: '👜',
-        desc: 'Nuestras icónicas tote bags y poleras estampadas con diseños originales.'
-      },
-      {
-        id: 'chapitas',
-        name: 'Chapitas & Llaveros',
-        category: 'papelería',
-        color: '#A285CA',
-        emoji: '🔑',
-        desc: 'Llaveros personalizados, llaveros de muchos diseños y chapitas ilustradas para tu mochila.'
-      },
-      {
-        id: 'personalizado',
-        name: 'Estampado Personalizado',
-        category: 'textil',
-        color: '#59C3C3',
-        emoji: '🎨',
-        desc: 'Estampamos tu polera, tote bag o taza con cualquiera de los diseños disponibles dentro del local.'
-      },
-      {
-        id: 'mystery',
-        name: 'Bolsas Misteriosas & Boxes',
-        category: 'sorpresa',
-        color: '#FAD643',
-        emoji: '🎁',
-        desc: 'Regalos sorpresa en Mystery Bags y cajas/boxes armables para llevarte todas tus compras.'
-      }
-    ];
-
-    const builderOptions = [
-      { id: 'b-stickers', label: 'Pack de Stickers', emoji: '✨' },
-      { id: 'b-taza', label: 'Taza Estampada', emoji: '☕' },
-      { id: 'b-tote', label: 'Icónica Tote Bag', emoji: '👜' },
-      { id: 'b-polera', label: 'Polera Diseño Original', emoji: '👕' },
-      { id: 'b-chapita', label: 'Chapitas', emoji: '📌' },
-      { id: 'b-llavero', label: 'Llavero Personalizado / Diseño', emoji: '🔑' },
-      { id: 'b-estampado', label: 'Estampado con Diseño del Local', emoji: '🎨' },
-      { id: 'b-mystery', label: 'Bolsa Misteriosa', emoji: '🎲' },
-      { id: 'b-box', label: 'Box / Caja de Regalo', emoji: '🎁' }
-    ];
-
-    let selectedBox = {};
-
-    function renderProducts(filter = 'all') {
-      const grid = document.getElementById('products-grid');
-      const filtered = filter === 'all'
-        ? catalogProducts
-        : catalogProducts.filter(p => p.category === filter);
-
-      grid.innerHTML = filtered.map(item => `
-        <div class="neo-box bg-white rounded-3xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl border-3 border-[#1A1A1A] flex items-center justify-center text-2xl shadow-[3px_3px_0px_#1A1A1A]" style="background-color: ${item.color}">
-                ${item.emoji}
-              </span>
-              <span class="text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-[#F4EFEA] border-2 border-[#1A1A1A]">
-                ${item.category}
-              </span>
-            </div>
-            <h4 class="font-display font-bold text-xl text-[#1A1A1A] mb-1.5">${item.name}</h4>
-            <p class="text-sm font-bold text-neutral-700 leading-relaxed">${item.desc}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/15 flex justify-between items-center">
-            <span class="text-xs font-black text-neutral-500">Disponible en el local</span>
-            <a href="#arma-tu-box" class="text-xs font-black underline hover:text-[#F564B8]">Añadir a Pedido →</a>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterProducts(category) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === category) {
-          btn.classList.remove('bg-white', 'text-[#1A1A1A]');
-          btn.classList.add('bg-[#1A1A1A]', 'text-white');
-        } else {
-          btn.classList.remove('bg-[#1A1A1A]', 'text-white');
-          btn.classList.add('bg-white', 'text-[#1A1A1A]');
-        }
-      });
-      renderProducts(category);
-    }
-
-    function renderBuilderButtons() {
-      const container = document.getElementById('box-builder-items');
-      container.innerHTML = builderOptions.map(opt => `
-        <button onclick="addToBox('${opt.id}', '${opt.label}', '${opt.emoji}')" class="neo-btn bg-white hover:bg-[#FAD643] rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[96px]">
-          <span class="text-2xl">${opt.emoji}</span>
-          <div>
-            <p class="font-display font-bold text-sm leading-tight mt-1">${opt.label}</p>
-            <span class="text-[11px] font-black text-[#F564B8]">+ Agregar</span>
-          </div>
-        </button>
-      `).join('');
-    }
-
-    function addToBox(id, label, emoji) {
-      if (!selectedBox[id]) {
-        selectedBox[id] = { label, emoji, qty: 0 };
-      }
-      selectedBox[id].qty += 1;
-      updateBoxUI();
-    }
-
-    function removeOneFromBox(id) {
-      if (selectedBox[id]) {
-        selectedBox[id].qty -= 1;
-        if (selectedBox[id].qty <= 0) {
-          delete selectedBox[id];
-        }
-        updateBoxUI();
-      }
-    }
-
-    function clearBox() {
-      selectedBox = {};
-      updateBoxUI();
-    }
-
-    function updateBoxUI() {
-      const list = document.getElementById('selected-box-list');
-      const countBadge = document.getElementById('box-count');
-      const entries = Object.entries(selectedBox);
-      const totalItems = entries.reduce((acc, [, item]) => acc + item.qty, 0);
-
-      countBadge.textContent = totalItems;
-
-      if (entries.length === 0) {
-        list.innerHTML = `
-          <p class="text-sm font-bold text-neutral-400 text-center py-7">
-            Aún no agregas productos. ¡Toca los botones de la izquierda para armar tu pedido! ✨
-          </p>
-        `;
-        return;
-      }
-
-      list.innerHTML = entries.map(([id, item]) => `
-        <div class="flex items-center justify-between bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-xl px-3 py-2">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">${item.emoji}</span>
-            <span class="font-bold text-xs sm:text-sm">${item.label}</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="removeOneFromBox('${id}')" class="w-6 h-6 rounded-lg bg-white border-2 border-[#1A1A1A] font-black text-xs">-</button>
-            <span class="font-display font-bold text-sm w-5 text-center">${item.qty}</span>
-            <button onclick="addToBox('${id}', '${item.label}', '${item.emoji}')" class="w-6 h-6 rounded-lg bg-[#C4F0D2] border-2 border-[#1A1A1A] font-black text-xs">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function buildOrderMessage() {
-      const entries = Object.entries(selectedBox);
-      const customerName = document.getElementById('customer-name').value.trim();
-      const customerNote = document.getElementById('customer-note').value.trim();
-
-      const lines = entries.map(([, item]) => `${item.emoji} ${item.qty}x ${item.label}`).join('\n');
-      let msg = `Hola @${INSTAGRAM_USER}! Quiero hacer este pedido de Estación Creativa:\n\n${lines}`;
-
-      if (customerName) {
-        msg += `\n\n👤 Nombre: ${customerName}`;
-      }
-      if (customerNote) {
-        msg += `\n📝 Nota: ${customerNote}`;
-      }
-      msg += `\n📍 Nuevo Local: ${NEW_LOCATION_LABEL} (19 al 24 Dic • 10:00 a 21:00 hrs; 24 Dic hasta 14:00 hrs)`;
-      return msg;
-    }
-
-    function copyBoxList() {
-      const entries = Object.entries(selectedBox);
-      if (entries.length === 0) {
-        alert('¡Primero agrega algún producto a tu pedido!');
-        return;
-      }
-      const text = buildOrderMessage();
-      navigator.clipboard.writeText(text).then(() => {
-        const fb = document.getElementById('copy-feedback');
-        fb.classList.remove('hidden');
-        setTimeout(() => fb.classList.add('hidden'), 4000);
-      });
-    }
-
-    function sendOrderViaInstagramDM() {
-      const entries = Object.entries(selectedBox);
-      if (entries.length === 0) {
-        alert('¡Primero agrega al menos un producto a tu pedido para enviarlo por DM!');
-        return;
-      }
-      const text = buildOrderMessage();
-      const dmUrl = `https://www.instagram.com/${INSTAGRAM_USER}/`;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).finally(() => {
-          const fb = document.getElementById('copy-feedback');
-          fb.classList.remove('hidden');
-          window.open(dmUrl, '_blank', 'noopener,noreferrer');
-        });
-      } else {
-        window.open(dmUrl, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    function openTrayModal(key) {
-      const data = trayDetails[key];
-      if (!data) return;
-      document.getElementById('modal-badge').textContent = data.badge;
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-desc').textContent = data.desc;
-      document.getElementById('modal-bullets').innerHTML = data.bullets
-        .map(b => `<li class="bg-white border-2 border-[#1A1A1A] rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1A1A1A]">${b}</li>`)
-        .join('');
-
-      const modal = document.getElementById('tray-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeTrayModal(event) {
-      if (event && event.target !== document.getElementById('tray-modal')) return;
-      const modal = document.getElementById('tray-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function getReferenceDate() {
-      const sim = document.getElementById('date-simulator').value;
-      if (sim !== 'auto') {
-        return new Date(sim);
-      }
-      return new Date();
-    }
-
-    function updateCalendarState() {
-      const now = getReferenceDate();
-      const year = now.getFullYear();
-      const startFeria = new Date(`${year}-12-19T10:00:00-03:00`);
-      const endFeria = new Date(`${year}-12-24T14:00:00-03:00`);
-
-      const heading = document.getElementById('countdown-heading');
-      const subtext = document.getElementById('countdown-subtext');
-      const pill = document.getElementById('days-remaining-pill');
-
-      let targetDate = startFeria;
-      if (now >= startFeria && now <= endFeria) {
-        targetDate = endFeria;
-        heading.textContent = '🎉 ¡ESTAMOS ABIERTOS EN EL NUEVO LOCAL!';
-        subtext.textContent = 'Tiempo restante antes del cierre final el 24 de diciembre a las 14:00 hrs.';
-      } else if (now > endFeria) {
-        heading.textContent = '💖 ¡Gracias por visitar Estación Creativa!';
-        subtext.textContent = 'La edición del 19 al 24 de diciembre en el nuevo local ha finalizado. ¡Nos vemos pronto!';
-      } else {
-        heading.textContent = '⏳ Cuenta regresiva para abrir el nuevo local';
-        subtext.textContent = `Abrimos el sábado 19 de diciembre a las 10:00 hrs en ${NEW_LOCATION_LABEL}.`;
-      }
-
-      const diff = Math.max(0, targetDate - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / 1000 / 60) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-
-      const grid = document.getElementById('days-grid');
-      let remainingCount = 0;
-
-      grid.innerHTML = feriaDays.map(d => {
-        const closeStr = String(d.closeHour).padStart(2, '0') + ':00:00-03:00';
-        const dayEnd = new Date(`${year}-12-${d.day}T${closeStr}`);
-        const isSameMonth = now.getMonth() === 11;
-        const isToday = isSameMonth && now.getDate() === d.day;
-        const isPassed = now > dayEnd;
-
-        if (!isPassed) remainingCount++;
-
-        let cardStyle = 'bg-[#F4EFEA]';
-        let statusBadge = `<span class="text-[10px] font-black bg-white px-2 py-0.5 rounded-full border border-[#1A1A1A]">Próximo</span>`;
-
-        if (isPassed) {
-          cardStyle = 'day-passed';
-          statusBadge = `<span class="passed-stamp">✓ Ya pasó</span>`;
-        } else if (isToday) {
-          cardStyle = 'bg-[#C4F0D2] ring-3 ring-[#F564B8]';
-          statusBadge = `<span class="text-[10px] font-black bg-[#F564B8] text-white px-2.5 py-0.5 rounded-full border border-[#1A1A1A] animate-pulse">● ¡HOY!</span>`;
-        }
-
-        return `
-          <div class="border-3 border-[#1A1A1A] rounded-2xl p-3 shadow-[3px_3px_0px_#1A1A1A] flex flex-col justify-between ${cardStyle}">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="text-[11px] font-black uppercase text-neutral-600">${d.weekday}</span>
-              ${statusBadge}
-            </div>
-            <div class="my-1">
-              <span class="font-display font-bold text-3xl leading-none">${d.day}</span>
-              <span class="text-xs font-black uppercase ml-0.5">DIC</span>
-            </div>
-            <div class="mt-2 pt-1.5 border-t border-[#1A1A1A]/20">
-              <p class="text-[11px] font-black leading-tight">${d.tag}</p>
-              <p class="text-[10px] font-bold text-neutral-600 mt-0.5">${d.note}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (remainingCount === 0) {
-        pill.textContent = 'Edición finalizada';
-      } else if (remainingCount === 1) {
-        pill.textContent = '¡Queda solo 1 día!';
-      } else {
-        pill.textContent = `Quedan ${remainingCount} días`;
-      }
-    }
-
-    mountCodeLogo();
-    renderProducts('all');
-    renderBuilderButtons();
-    updateCalendarState();
-    setInterval(updateCalendarState, 1000);
-  </script>
+  // Autoprueba: abre la página con #prueba y revisa la consola
+  if (location.hash === '#prueba') {
+    const casos = [['2026-12-18T12:00', 'Abrimos el sábado, 19'], ['2026-12-19T12:00', 'Abierto hoy hasta las 21:00'], ['2026-12-21T22:00', 'Abrimos el martes, 22'],
+      ['2026-12-24T13:59', 'Abierto hoy hasta las 14:00'], ['2026-12-24T14:00', 'La edición']];
+    casos.forEach(([f, esperado]) => console.assert(estado(new Date(f + ':00-03:00')).replace(',', '').startsWith(esperado.replace(',', '')), f, estado(new Date(f + ':00-03:00'))));
+    console.log('Autoprueba terminada');
+  }
+</script>
 </body>
 </html>
